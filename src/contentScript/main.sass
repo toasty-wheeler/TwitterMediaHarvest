@@ -179,17 +179,22 @@ article
   border-radius: 12px
   background: rgb(21, 32, 43)
   color: rgb(231, 233, 234)
-  border-left: 4px solid rgb(29, 155, 240)
+  border-left: 4px solid var(--mh-accent, rgb(29, 155, 240))
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35)
   font-size: 14px
   line-height: 1.35
   animation: mh-toast-in 160ms ease-out
   &--success
     border-left-color: rgb(0, 186, 124)
-  &--warn
-    border-left-color: $harvest-yellow
-  &--error
-    border-left-color: rgb(244, 33, 46)
+  &--warn, &--error
+    box-shadow: 0 0 0 2px var(--mh-accent, rgb(29, 155, 240)), 0 6px 24px rgba(0, 0, 0, 0.35)
+    .mh-toast__title
+      color: var(--mh-accent, rgb(29, 155, 240))
+    .mh-toast__action
+      background: var(--mh-accent, rgb(29, 155, 240))
+      color: var(--mh-accent-text, #fff)
+      &:hover
+        filter: brightness(0.9)
 
 .mh-toast__title
   font-weight: 700

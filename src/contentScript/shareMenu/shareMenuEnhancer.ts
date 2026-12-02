@@ -87,14 +87,15 @@ export const enhanceShareMenu = (
   ) => {
     const url = replaceStatusUrl(ref, replacer.domain)
     const ok = await copyText(url)
+    // Like X's own "Copy link": the menu just closes.
     closeMenu(menu)
-    showToast({
-      key: 'share-copy',
-      level: ok ? 'success' : 'error',
-      message: ok ? `Copied ${replacer.label} link` : 'Could not copy the link',
-      detail: url,
-      timeoutMs: 3000,
-    })
+    if (!ok)
+      showToast({
+        key: 'share-copy',
+        level: 'error',
+        message: `Could not copy the ${replacer.label} link`,
+        detail: url,
+      })
   }
 
   const decorateMenu = (menu: Element, ref: StatusRef) => {

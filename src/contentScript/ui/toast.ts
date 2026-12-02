@@ -3,6 +3,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
+import { detectAccent, textColorOn } from './accentColor'
 
 export type ToastAction = { label: string; onClick: () => void }
 
@@ -13,7 +14,7 @@ export type ToastOptions = {
   detail?: string
   level?: 'info' | 'warn' | 'error' | 'success'
   actions?: ToastAction[]
-  /** 0 keeps it until dismissed. */
+  /** 0 keeps it until dismissed. Warnings and errors always stay. */
   timeoutMs?: number
 }
 
@@ -28,6 +29,10 @@ const getRoot = () => {
     root.setAttribute('aria-live', 'polite')
     document.body.appendChild(root)
   }
+  // Follow the user's X accent so warnings stand out the way X's own do.
+  const accent = detectAccent()
+  root.style.setProperty('--mh-accent', accent)
+  root.style.setProperty('--mh-accent-text', textColorOn(accent))
   return root
 }
 
@@ -84,6 +89,8 @@ export const showToast = ({
   toast.appendChild(bar)
 
   getRoot().appendChild(toast)
-  if (timeoutMs > 0) setTimeout(() => toast.remove(), timeoutMs)
+  const staysUntilDismissed = level === 'warn' || level === 'error'
+  if (timeoutMs > 0 && !staysUntilDismissed)
+    setTimeout(() => toast.remove(), timeoutMs)
   return toast
 }
