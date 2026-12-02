@@ -26,6 +26,7 @@ import {
   warnInsufficientNativeSolutionQuota,
 } from '#eventHandlers'
 import { countEvent } from '#eventHandlers/countEvent'
+import { hasUsageBackend } from '#helpers/backendConfig'
 import { getNotifier } from '#infra/browserNotifier'
 import { getEventPublisher } from '#infra/eventPublisher'
 import { BrowserDownloadMediaFile } from '#infra/useCases/browserDownloadMediaFile'
@@ -61,24 +62,29 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
     })
   )(clientRepo)
   const setUser = setMonitorUser(clientRepo)
+  // Without the usage-statistics backend (any build from sample.env) every
+  // client call fails with "Region is missing"; leave those handlers out.
+  const withBackend = <T>(...handlers: T[]): T[] =>
+    hasUsageBackend ? handlers : []
 
   publisher
     .register('runtime:status:installed', [
-      initClient(clientRepo, runtime.setUninstallURL),
-      showClientInfoInConsole(clientRepo),
-      setUser,
+      ...withBackend(
+        initClient(clientRepo, runtime.setUninstallURL),
+        showClientInfoInConsole(clientRepo),
+        setUser
+      ),
     ])
     .register('runtime:status:updated', [
       showUpdateMessageInConsole,
-      showClientInfoInConsole(clientRepo),
-      setUser,
+      ...withBackend(showClientInfoInConsole(clientRepo), setUser),
       async () => await nativeFetchTweetSolution.clearCacheStorage(),
       async () =>
         await warningSettingsRepo.save({ ignoreFilenameOverwritten: false }),
     ])
     .register('download:status:dispatched:aria2', [
       increaseUsageStats,
-      syncClientInfoWithLock,
+      ...withBackend(syncClientInfoWithLock),
     ])
     .register('download:status:dispatched:browser', [
       recordDispatchedDownloadConfiguration(downloadRecordRepo),
@@ -86,7 +92,7 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
     .register('download:status:completed', [
       checkCompletedDownload(downloadRepo, downloadRecordRepo),
       increaseUsageStats,
-      syncClientInfoWithLock,
+      ...withBackend(syncClientInfoWithLock),
       cleanDownloadRecord,
     ])
     .register('download:status:interrupted', [

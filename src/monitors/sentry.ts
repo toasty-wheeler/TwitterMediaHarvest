@@ -3,6 +3,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
+import { hasSentry } from '#helpers/backendConfig'
 import { isProduction } from '#helpers/env'
 import type { InitializationOptions, MontiorUser } from '#monitor'
 import {
@@ -15,6 +16,9 @@ import {
 } from '@sentry/browser'
 
 export const init = (options?: InitializationOptions) => {
+  // Unofficial builds have no Sentry project; skip instead of erroring.
+  if (!hasSentry) return
+
   const integrations = [
     captureConsoleIntegration({ levels: ['error'], handled: true }),
     ...(__LOGGING__ ? [consoleLoggingIntegration({ levels: ['error'] })] : []),
