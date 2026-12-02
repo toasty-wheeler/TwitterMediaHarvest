@@ -4,6 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import { getError, isErrorResult } from '#utils/result'
+import { ownsPageOrUnclaimed } from '../lifecycle'
 import {
   canArticleBeAppended,
   findButton,
@@ -21,6 +22,9 @@ import * as O from 'fp-ts/lib/Option'
 import { pipe } from 'fp-ts/lib/function'
 
 const makeHarvester = (article: HTMLElement) => {
+  // A replaced instance must not add buttons the new one would duplicate.
+  if (!ownsPageOrUnclaimed()) return
+
   /**
    * The button in photo mode will not be changed with post changing, so the
    * status need to be checked manually

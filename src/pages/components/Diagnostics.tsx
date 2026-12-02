@@ -6,6 +6,7 @@ import {
   useExtensionConflictDiagnostic,
 } from '#pages/hooks/useExtensionConflictDiagnostic'
 import { getRuntimeId } from '#utils/runtime'
+import DownloadHealth from './DownloadHealth'
 import { Button, HStack, Icon, Stack, Text } from '@chakra-ui/react'
 import React from 'react'
 import { FaCheck, FaQuestion, FaXmark } from 'react-icons/fa6'
@@ -92,9 +93,13 @@ const DiagnosticItem = (props: DiagnosticItemProps) => {
 const Diagnostics = () => {
   return (
     <Stack>
-      <DiagnosticItem
-        name={i18n('Conflict Extensions', 'options:diagnostics')}
-      />
+      <DownloadHealth />
+      {/* Conflict detection needs the management API, which Firefox lacks. */}
+      {__FIREFOX__ ? null : (
+        <DiagnosticItem
+          name={i18n('Conflict Extensions', 'options:diagnostics')}
+        />
+      )}
     </Stack>
   )
 }

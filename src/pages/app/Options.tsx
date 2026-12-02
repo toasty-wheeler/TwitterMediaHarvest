@@ -23,9 +23,10 @@ import FootBar from '#pages/components/FootBar'
 import GeneralOptions from '#pages/components/GeneralOptions'
 import HistoryTable from '#pages/components/History'
 import IntegrationOptions from '#pages/components/IntegrationOptions'
+import ShareMenuOptions from '#pages/components/ShareMenuOptions'
 import SideMenu from '#pages/components/SideMenu'
 import { Path } from '#pages/routes'
-import { DownloadSettings, FeatureSettings } from '#schema'
+import { DownloadSettings, FeatureSettings, ShareMenuSettings } from '#schema'
 import {
   Container,
   ContainerProps,
@@ -65,6 +66,7 @@ type RepoProvider = {
   downloadSettingsRepo: ISettingsRepository<DownloadSettings>
   filenameSettingsRepo: ISettingsRepository<FilenameSetting>
   featureSettingsRepo: ISettingsRepository<FeatureSettings>
+  shareMenuSettingsRepo: ISettingsRepository<ShareMenuSettings>
   warningSettingsRepo: IWarningSettingsRepo
   portableDownloadHistoryRepo: IPortableDownloadHistoryRepository
   downloadHistoryRepo: IDownloadHistoryRepository
@@ -86,6 +88,7 @@ const App = ({
   downloadSettingsRepo,
   filenameSettingsRepo,
   featureSettingsRepo,
+  shareMenuSettingsRepo,
   searchDownloadHistory,
   searchTweetIdsByHashtags,
   warningSettingsRepo,
@@ -118,6 +121,16 @@ const App = ({
               element={
                 <Content title={i18n('Features', 'options:sideMenu')}>
                   <FeatureOptions featureSettingsRepo={featureSettingsRepo} />
+                </Content>
+              }
+            />
+            <Route
+              path={Path.ShareLinks}
+              element={
+                <Content title={i18n('Share links', 'options:sideMenu')}>
+                  <ShareMenuOptions
+                    shareMenuSettingsRepo={shareMenuSettingsRepo}
+                  />
                 </Content>
               }
             />
@@ -166,16 +179,14 @@ const App = ({
                 </Content>
               }
             />
-            {__FIREFOX__ ? null : (
-              <Route
-                path={Path.Diagnostics}
-                element={
-                  <Content title={i18n('Diagnostics', 'options:sideMenu')}>
-                    <Diagnostics />
-                  </Content>
-                }
-              />
-            )}
+            <Route
+              path={Path.Diagnostics}
+              element={
+                <Content title={i18n('Diagnostics', 'options:sideMenu')}>
+                  <Diagnostics />
+                </Content>
+              }
+            />
           </Routes>
           <FootBar />
         </Stack>

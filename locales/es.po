@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-11-29 17:52+0800\n"
+"POT-Creation-Date: 2026-12-02 18:17+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -231,27 +231,52 @@ msgctxt "options:about"
 msgid "Version"
 msgstr "Versión"
 
-#: src/pages/components/Diagnostics.tsx:24
+#: src/pages/components/Diagnostics.tsx:25
 msgctxt "options:diagnostics"
 msgid "Are you sure to start diagnostics?"
 msgstr "¿Estás seguro de iniciar el diagnóstico?"
 
-#: src/pages/components/Diagnostics.tsx:96
+#: src/pages/components/DownloadHealth.tsx:97
+msgctxt "options:diagnostics"
+msgid "Checking…"
+msgstr ""
+
+#: src/pages/components/DownloadHealth.tsx:116
+msgctxt "options:diagnostics"
+msgid "Clear log"
+msgstr ""
+
+#: src/pages/components/Diagnostics.tsx:100
 msgctxt "options:diagnostics"
 msgid "Conflict Extensions"
 msgstr "Extensiones en conflicto"
 
-#: src/pages/components/Diagnostics.tsx:63
+#: src/pages/components/Diagnostics.tsx:64
 msgctxt "options:diagnostics"
 msgid "Diagnostic"
 msgstr "Diagnóstico"
 
-#: src/pages/components/Diagnostics.tsx:77
+#: src/pages/components/Diagnostics.tsx:78
 msgctxt "options:diagnostics"
 msgid "Disable"
 msgstr "Desactivar"
 
-#: src/pages/components/Diagnostics.tsx:26
+#: src/pages/components/DownloadHealth.tsx:86
+msgctxt "options:diagnostics"
+msgid "Download health"
+msgstr ""
+
+#: src/pages/components/DownloadHealth.tsx:123
+msgctxt "options:diagnostics"
+msgid "Downloads in progress"
+msgstr ""
+
+#: src/pages/components/DownloadHealth.tsx:140
+msgctxt "options:diagnostics"
+msgid "Nothing has gone wrong recently."
+msgstr ""
+
+#: src/pages/components/Diagnostics.tsx:27
 msgctxt "options:diagnostics"
 msgid ""
 "Other extensions will be temporarily disabled during diagnostic, please "
@@ -260,7 +285,25 @@ msgstr ""
 "Otras extensiones se desactivarán temporalmente durante el diagnóstico; "
 "asegúrate de guardar tu trabajo."
 
-#: src/pages/components/Diagnostics.tsx:31
+#: src/pages/components/DownloadHealth.tsx:136
+msgctxt "options:diagnostics"
+msgid "Recent events"
+msgstr ""
+
+#: src/pages/components/DownloadHealth.tsx:113
+msgctxt "options:diagnostics"
+msgid "Restart Media Harvest"
+msgstr ""
+
+#: src/pages/components/DownloadHealth.tsx:89
+msgctxt "options:diagnostics"
+msgid ""
+"Shows what the background worker is doing, why recent downloads got stuck, "
+"and lets you restart Media Harvest. Open X tabs are re-attached after a "
+"restart, so they keep working without a reload."
+msgstr ""
+
+#: src/pages/components/Diagnostics.tsx:32
 msgctxt "options:diagnostics"
 msgid ""
 "This diagnostic might take a few minutes to finish, depending on how many "
@@ -269,7 +312,7 @@ msgstr ""
 "Este diagnóstico puede tardar varios minutos, dependiendo del número de "
 "extensiones instaladas."
 
-#: src/pages/components/Diagnostics.tsx:48
+#: src/pages/components/Diagnostics.tsx:49
 msgctxt "options:diagnostics"
 msgid ""
 "This diagnostic will check your installed extensions that might conflict "
@@ -277,6 +320,21 @@ msgid ""
 msgstr ""
 "Este diagnóstico comprobará las extensiones instaladas que puedan entrar en "
 "conflicto con esta extensión."
+
+#: src/pages/components/DownloadHealth.tsx:101
+msgctxt "options:diagnostics"
+msgid "up"
+msgstr ""
+
+#: src/pages/components/DownloadHealth.tsx:106
+msgctxt "options:diagnostics"
+msgid "Worker not responding"
+msgstr ""
+
+#: src/pages/components/DownloadHealth.tsx:100
+msgctxt "options:diagnostics"
+msgid "Worker running"
+msgstr ""
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
@@ -637,41 +695,111 @@ msgctxt "options:integrations"
 msgid "Transfer the download to Aria2 via {{aria2-extension}}."
 msgstr "Transferir la descarga a Aria2 mediante {{aria2-extension}}."
 
-#: src/pages/app/Options.tsx:161
-#: src/pages/components/SideMenu.tsx:86
+#: src/pages/components/ShareMenuOptions.tsx:129
+msgctxt "options:share"
+msgid "Add"
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:155
+msgctxt "options:share"
+msgid ""
+"Add \"Copy … link\" items to the share menu of every post, using "
+"embed-friendly mirrors such as FxTwitter or vxTwitter."
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:207
+msgctxt "options:share"
+msgid "Each enabled service gets its own item in the share menu."
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:92
+msgctxt "options:share"
+msgid "Enter a domain like fxtwitter.com"
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:187
+msgctxt "options:share"
+msgid "Keep the x.com link"
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:204
+msgctxt "options:share"
+msgid "Link services"
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:175
+msgctxt "options:share"
+msgid ""
+"Make the original \"Copy link\" item copy one of these instead of the x.com "
+"link."
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:114
+msgctxt "options:share"
+msgid "Name (optional)"
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:67
+msgctxt "options:share"
+msgid "Remove"
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:172
+msgctxt "options:share"
+msgid "Replace \"Copy link\""
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:154
+msgctxt "options:share"
+msgid "Share menu links"
+msgstr ""
+
+#: src/pages/components/ShareMenuOptions.tsx:96
+msgctxt "options:share"
+msgid "That domain is already in the list."
+msgstr ""
+
+#: src/pages/app/Options.tsx:174
+#: src/pages/components/SideMenu.tsx:92
 msgctxt "options:sideMenu"
 msgid "About"
 msgstr "Acerca de"
 
-#: src/pages/app/Options.tsx:173
-#: src/pages/components/SideMenu.tsx:80
+#: src/pages/app/Options.tsx:185
+#: src/pages/components/SideMenu.tsx:86
 msgctxt "options:sideMenu"
 msgid "Diagnostics"
 msgstr "Diagnósticos"
 
-#: src/pages/app/Options.tsx:119
+#: src/pages/app/Options.tsx:122
 #: src/pages/components/SideMenu.tsx:62
 msgctxt "options:sideMenu"
 msgid "Features"
 msgstr "Funciones"
 
-#: src/pages/app/Options.tsx:108
+#: src/pages/app/Options.tsx:111
 #: src/pages/components/SideMenu.tsx:56
 msgctxt "options:sideMenu"
 msgid "General"
 msgstr "General"
 
-#: src/pages/app/Options.tsx:139
-#: src/pages/components/SideMenu.tsx:74
+#: src/pages/app/Options.tsx:152
+#: src/pages/components/SideMenu.tsx:80
 msgctxt "options:sideMenu"
 msgid "History"
 msgstr "Historial"
 
-#: src/pages/app/Options.tsx:127
-#: src/pages/components/SideMenu.tsx:68
+#: src/pages/app/Options.tsx:140
+#: src/pages/components/SideMenu.tsx:74
 msgctxt "options:sideMenu"
 msgid "Integrations"
 msgstr "Integraciones"
+
+#: src/pages/app/Options.tsx:130
+#: src/pages/components/SideMenu.tsx:68
+msgctxt "options:sideMenu"
+msgid "Share links"
+msgstr ""
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"

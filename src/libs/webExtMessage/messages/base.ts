@@ -9,6 +9,9 @@ export const enum WebExtAction {
   CheckDownloadHistory = 'check-download-history',
   CaptureResponse = 'capture-response',
   RequestTransactionId = 'request-tx-id',
+  HealthCheck = 'health-check',
+  RestartHarvest = 'restart-harvest',
+  PingContentScript = 'ping-content-script',
 }
 
 export type WebExtMessageObject<

@@ -26,6 +26,25 @@ describe('unit test for message router', () => {
     expect(mockHandler).toHaveBeenCalledTimes(2)
   })
 
+  it('answers with an error when the handler throws', async () => {
+    const mockResponse = jest.fn()
+    router.route(
+      WebExtAction.DownloadMedia,
+      jest.fn().mockRejectedValue(new Error('boom'))
+    )
+
+    await router.handle({
+      message: { action: WebExtAction.DownloadMedia },
+      sender: {},
+      response: mockResponse,
+    })
+
+    expect(mockResponse).toHaveBeenCalledWith({
+      status: 'error',
+      reason: expect.stringContaining('boom'),
+    })
+  })
+
   it('can reject invalid message', async () => {
     const mockHandler = jest.fn()
     const mockResponse = jest.fn()

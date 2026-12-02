@@ -7,7 +7,9 @@ import type {
   ClientInfo,
   DownloadSettings,
   FeatureSettings,
+  HarvestHealthRecord,
   SentryExceptionRecord,
+  ShareMenuSettings,
   SolutionQuotaCollection,
   V4Statistics,
   WarningSettings,
@@ -23,4 +25,6 @@ export interface LocalStorageSchema
     SentryExceptionRecord,
     WarningSettings,
     SolutionQuotaCollection,
-    XTransactionIdCollection {}
+    XTransactionIdCollection,
+    HarvestHealthRecord,
+    ShareMenuSettings {}

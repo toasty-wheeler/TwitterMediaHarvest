@@ -156,3 +156,82 @@ article
 
 .tweet-detail-actions.deck-harvest-actions > li
   width: 20% !important
+
+// Media Harvest toasts: download diagnosis, recovery actions, share copies.
+#mh-toast-root
+  position: fixed
+  left: 20px
+  bottom: 20px
+  z-index: 2147483000
+  display: flex
+  flex-direction: column
+  gap: 8px
+  max-width: min(420px, calc(100vw - 40px))
+  pointer-events: none
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif
+
+.mh-toast
+  pointer-events: auto
+  display: flex
+  flex-direction: column
+  gap: 8px
+  padding: 12px 14px
+  border-radius: 12px
+  background: rgb(21, 32, 43)
+  color: rgb(231, 233, 234)
+  border-left: 4px solid rgb(29, 155, 240)
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35)
+  font-size: 14px
+  line-height: 1.35
+  animation: mh-toast-in 160ms ease-out
+  &--success
+    border-left-color: rgb(0, 186, 124)
+  &--warn
+    border-left-color: $harvest-yellow
+  &--error
+    border-left-color: rgb(244, 33, 46)
+
+.mh-toast__title
+  font-weight: 700
+
+.mh-toast__detail
+  margin-top: 2px
+  color: rgb(139, 152, 165)
+  font-size: 13px
+  overflow-wrap: anywhere
+
+.mh-toast__actions
+  display: flex
+  gap: 8px
+  justify-content: flex-end
+  align-items: center
+
+.mh-toast__action, .mh-toast__close
+  font: inherit
+  cursor: pointer
+  border: 0
+  border-radius: 999px
+
+.mh-toast__action
+  padding: 4px 12px
+  font-weight: 700
+  background: rgb(239, 243, 244)
+  color: rgb(15, 20, 25)
+  &:hover
+    background: rgb(215, 219, 220)
+
+.mh-toast__close
+  padding: 0 6px
+  background: transparent
+  color: rgb(139, 152, 165)
+  font-size: 18px
+  &:hover
+    color: rgb(231, 233, 234)
+
+@keyframes mh-toast-in
+  from
+    opacity: 0
+    transform: translateY(8px)
+  to
+    opacity: 1
+    transform: translateY(0)

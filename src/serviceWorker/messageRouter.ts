@@ -55,11 +55,27 @@ export class MessageRouter implements WebExtMessageRouter {
     if (__DEV__) console.debug('Received runtime message: ' + value.action)
     const handler = this.getHandlerByAction(value.action)
 
-    return handler
-      ? handler(ctx)
-      : ctx.response(
-          makeErrorResponse('Invalid action' + `(action: ${value.action})`)
+    // A handler that throws must still answer, or the sender waits forever.
+    const answerWithError = (error: unknown) =>
+      ctx.response(
+        makeErrorResponse(
+          `Unexpected error (action: ${value.action}): ${
+            error instanceof Error ? error.message : String(error)
+          }`
         )
+      )
+
+    if (handler) {
+      try {
+        return await handler(ctx)
+      } catch (error) {
+        return answerWithError(error)
+      }
+    }
+
+    return ctx.response(
+      makeErrorResponse('Invalid action' + `(action: ${value.action})`)
+    )
   }
 
   route(action: WebExtAction, handler: MessageContextHandler): this {

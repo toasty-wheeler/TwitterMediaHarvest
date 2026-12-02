@@ -38,6 +38,7 @@ import type { FilenameSetting } from '#domain/valueObjects/filenameSetting'
 import { Tweet } from '#domain/valueObjects/tweet'
 import type { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import type { TweetMediaFile } from '#domain/valueObjects/tweetMediaFile'
+import DownloadStage from '#enums/DownloadStage'
 import { setDuration } from '#helpers/time'
 import type { DownloadSettings, FeatureSettings } from '#schema'
 import { isErrorResult, isSuccessResult } from '#utils/result'
@@ -46,7 +47,11 @@ import { metrics } from '@sentry/browser'
 type DownloadTweetMediaCommand = {
   tweetInfo: TweetInfo
   xTransactionIdProvider?: TransactionIdProvider
+  /** Called as the download moves through its pipeline, for hang diagnosis. */
+  reportStage?: StageReporter
 }
+
+type StageReporter = (stage: DownloadStage) => void
 
 export type DownloaderBuilderMap = {
   browser: DownloadMediaFileUseCaseBuilder
@@ -73,13 +78,19 @@ export class DownloadTweetMedia implements AsyncUseCase<
   async process({
     tweetInfo,
     xTransactionIdProvider,
+    reportStage = () => {},
   }: DownloadTweetMediaCommand): Promise<boolean> {
     if (__METRICS__) metrics.count('usecase.downloadTweetMedia.invoked', 1)
-    const isSuccessDownloadFromCache = await this.downloadFromCache(tweetInfo)
+    reportStage(DownloadStage.CacheLookup)
+    const isSuccessDownloadFromCache = await this.downloadFromCache(
+      tweetInfo,
+      reportStage
+    )
     if (isSuccessDownloadFromCache) return this.successDownloadFromCache()
 
     if (__METRICS__) metrics.count('usecase.downloadTweetMedia.cacheMiss', 1)
     const solution = this.infra.solutionProvider()
+    reportStage(DownloadStage.FetchingTweet)
     const solutionDuration = setDuration()
     const tweetResult = isTransactionIdConsumer(solution)
       ? await solution.process({
@@ -108,7 +119,7 @@ export class DownloadTweetMedia implements AsyncUseCase<
 
     return isErrorResult(tweetResult)
       ? this.failDownload(tweetResult.error, tweetInfo)
-      : this.processDownload(tweetInfo, tweetResult.value)
+      : this.processDownload(tweetInfo, tweetResult.value, reportStage)
   }
 
   private async successDownloadFromCache(): Promise<boolean> {
@@ -116,7 +127,10 @@ export class DownloadTweetMedia implements AsyncUseCase<
     return true
   }
 
-  private async downloadFromCache(tweetInfo: TweetInfo): Promise<boolean> {
+  private async downloadFromCache(
+    tweetInfo: TweetInfo,
+    reportStage: StageReporter
+  ): Promise<boolean> {
     const { value: tweet } = await this.infra.tweetCacheRepo.get(
       tweetInfo.tweetId
     )
@@ -126,10 +140,15 @@ export class DownloadTweetMedia implements AsyncUseCase<
       // eslint-disable-next-line no-console
       console.debug(`Get tweet from injection cache (id: ${tweet.id})`)
 
-    return this.processDownload(tweetInfo, tweet)
+    return this.processDownload(tweetInfo, tweet, reportStage)
   }
 
-  private async processDownload(tweetInfo: TweetInfo, tweet: Tweet) {
+  private async processDownload(
+    tweetInfo: TweetInfo,
+    tweet: Tweet,
+    reportStage: StageReporter
+  ) {
+    reportStage(DownloadStage.DispatchingDownloads)
     await this.saveDownloadHistory(tweetToDownloadHistory(tweet))
 
     const downloader = await this.buildDownloader(tweetInfo)

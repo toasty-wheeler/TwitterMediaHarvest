@@ -7,6 +7,18 @@ import { $ } from 'select-dom'
 
 export const OBSERVE_ID_CRITERIA = 'harvestObserveId'
 
+let retiredCheck: () => boolean = () => false
+
+/**
+ * Lets the lifecycle module tell observers to stop, without this module
+ * importing it (lifecycle imports this one).
+ */
+export const setRetiredCheck = (check: () => boolean) => {
+  retiredCheck = check
+}
+
+const isRetired = () => retiredCheck()
+
 export const isElementObserved = <T extends HTMLElement = HTMLElement>(
   ele: T
 ) => Object.hasOwn(ele.dataset, OBSERVE_ID_CRITERIA)
@@ -37,7 +49,11 @@ export const observeElement = (
     console.warn(`[MH:ContentScript] Failed to observe "${observeId}".`)
 
   if (observedElement && !isElementObserved(observedElement)) {
-    const observer = new MutationObserver(observerCallback)
+    const observer = new MutationObserver((mutations, self) => {
+      // An orphaned or replaced script stops working on the page.
+      if (isRetired()) return self.disconnect()
+      observerCallback(mutations, self)
+    })
     observer.observe(observedElement, options)
     setObserverId(observeId)(observedElement)
     /* eslint-disable-next-line no-console */

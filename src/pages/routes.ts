@@ -8,6 +8,7 @@ export const enum Path {
   General = '/',
   Features = '/features',
   Integrations = '/integrations',
+  ShareLinks = '/share-links',
   History = '/history',
   About = '/about',
   Diagnostics = '/diagnostics',

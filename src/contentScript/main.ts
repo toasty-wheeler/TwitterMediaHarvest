@@ -5,12 +5,14 @@
  */
 import type { Factory } from '#domain/factories/base'
 import { FeatureSettingsRepository } from '#infra/repositories/featureSettings'
+import { ShareMenuSettingsRepository } from '#infra/repositories/shareMenuSettings'
 import { LocalExtensionStorageProxy } from '#infra/storageProxy'
 import { sendMessage } from '#libs/webExtMessage'
 import {
   CaptureResponseMessage,
   ResponseType,
 } from '#libs/webExtMessage/messages/captureResponse'
+import { isPingContentScript } from '#libs/webExtMessage/messages/harvestHealth'
 import { RequestTransactionIdMessage } from '#libs/webExtMessage/messages/requestTransactionId'
 import type { FeatureSettings } from '#schema'
 import { isErrorResult } from '#utils/result'
@@ -18,11 +20,20 @@ import {
   TweetDeckBetaKeyboardMonitor,
   TwitterKeyboardMonitor,
 } from './KeyboardMonitor'
+import {
+  claimPage,
+  handleOrphaned,
+  isActiveInstance,
+  isRuntimeAlive,
+  onRetire,
+  watchForOrphaning,
+} from './lifecycle'
 import './main.sass'
 import TweetDeckBetaObserver from './observers/TweetDeckBetaObserver'
 import TwitterMediaObserver from './observers/TwitterMediaObserver'
 import XMediaObserver from './observers/XMediaObserver'
 import type { IHarvestObserver, ObserverOptions } from './observers/types'
+import { enhanceShareMenu } from './shareMenu/shareMenuEnhancer'
 import { isBetaTweetDeck, isTwitter, isX } from './utils/checker'
 import { runtime } from 'webextension-polyfill'
 
@@ -42,6 +53,17 @@ declare function cloneInto<T>(
 export const featureSettingsRepo = new FeatureSettingsRepository(
   new LocalExtensionStorageProxy()
 )
+
+/** How long the page gets to hand over a transaction id before we give up. */
+const TX_ID_PAGE_TIMEOUT_MS = 3000
+
+// Take the page over from an orphaned copy left by an extension reload.
+claimPage()
+watchForOrphaning()
+const stopShareMenu = enhanceShareMenu(
+  new ShareMenuSettingsRepository(new LocalExtensionStorageProxy())
+)
+onRetire(stopShareMenu)
 
 const useObserver = (observerOptions: ObserverOptions): IHarvestObserver => {
   if (isX()) return new XMediaObserver(observerOptions)
@@ -63,8 +85,12 @@ const monitorKeyboardByFlag = (() => {
     const kbMonitor = useKeboardMonitor()
     if (!kbMonitor) return
     hasMonitored = true
-    window.addEventListener('keyup', e => kbMonitor.handleKeyUp(e))
-    window.addEventListener('keydown', e => kbMonitor.handleKeyDown(e))
+    window.addEventListener('keyup', e => {
+      if (isActiveInstance()) kbMonitor.handleKeyUp(e)
+    })
+    window.addEventListener('keydown', e => {
+      if (isActiveInstance()) kbMonitor.handleKeyDown(e)
+    })
   }
 })()
 
@@ -84,6 +110,7 @@ featureSettingsRepo.get().then(feature => {
     (() => {
       let hasFocused = false
       return () => {
+        if (!isActiveInstance()) return
         monitorKeyboardByFlag(feature.keyboardShortcut)
         observer.initialize()
         if (!hasFocused) {
@@ -133,6 +160,10 @@ const detectResponseTypeByEndpoint = (path: string): ResponseType =>
 
 /* eslint-disable no-console */
 document.addEventListener('mh:media-response', async e => {
+  if (!isActiveInstance()) {
+    if (!isRuntimeAlive()) handleOrphaned()
+    return
+  }
   const { path, body } = e.detail
   const type = detectResponseTypeByEndpoint(path)
 
@@ -142,7 +173,9 @@ document.addEventListener('mh:media-response', async e => {
     else console.debug(`[MH:ContentScript] Received ${type} response ${path}`)
   }
 
-  const response = await sendMessage(new CaptureResponseMessage({ type, body }))
+  const response = await sendMessage(
+    new CaptureResponseMessage({ type, body })
+  ).catch(error => ({ status: 'error' as const, reason: String(error) }))
 
   if (__DEV__ && response.status === 'error')
     console.warn(
@@ -151,38 +184,61 @@ document.addEventListener('mh:media-response', async e => {
 })
 /* eslint-enable no-console */
 
-runtime.onMessage.addListener((message, _sender, sendResponse) => {
+/**
+ * Answers the worker. Returning undefined (not `true`) for messages that
+ * are not ours matters: `true` holds the channel open and the sender then
+ * waits forever for a reply that never comes.
+ */
+const handleRuntimeMessage = (
+  message: unknown
+): Promise<unknown> | undefined => {
+  // The worker checks whether this tab still has a live script.
+  if (isPingContentScript(message))
+    return isActiveInstance() ? Promise.resolve({ status: 'ok' }) : undefined
+
   const messageResult = RequestTransactionIdMessage.validate(message)
-  if (isErrorResult(messageResult)) return true
+  if (isErrorResult(messageResult)) return undefined
 
   const txIdMessage = messageResult.value
   const uuid = self.crypto.randomUUID()
 
-  document.addEventListener(
-    'mh:tx-id:response',
+  return new Promise(resolve => {
+    // Nothing in the page may answer (the id generator is optional), so give
+    // up after a short while instead of leaving the download hanging.
+    const giveUp = setTimeout(() => {
+      document.removeEventListener('mh:tx-id:response', responseTxId)
+      resolve(
+        txIdMessage.makeResponse(
+          false,
+          'The page did not provide a transaction id.'
+        )
+      )
+    }, TX_ID_PAGE_TIMEOUT_MS)
+
     function responseTxId(ev: CustomEvent<MediaHarvest.TxIdResponseDetail>) {
       const { uuid: respUUID, value } = ev.detail
       if (respUUID !== uuid) return
 
-      sendResponse(txIdMessage.makeResponse(true, { transactionId: value }))
-
+      clearTimeout(giveUp)
       document.removeEventListener('mh:tx-id:response', responseTxId)
+      resolve(txIdMessage.makeResponse(true, { transactionId: value }))
     }
-  )
+    document.addEventListener('mh:tx-id:response', responseTxId)
 
-  const { method, path } = txIdMessage.payload
-  document.dispatchEvent(
-    new CustomEvent<MediaHarvest.TxIdRequestDetail>('mh:tx-id:request', {
-      detail: makePageScriptSharedObject({
-        uuid,
-        method,
-        path,
-      }),
-    })
-  )
+    const { method, path } = txIdMessage.payload
+    document.dispatchEvent(
+      new CustomEvent<MediaHarvest.TxIdRequestDetail>('mh:tx-id:request', {
+        detail: makePageScriptSharedObject({
+          uuid,
+          method,
+          path,
+        }),
+      })
+    )
+  })
+}
 
-  return true
-})
+runtime.onMessage.addListener(handleRuntimeMessage)
 
 /**
  * Creates a shared object that can be accessed by page scripts

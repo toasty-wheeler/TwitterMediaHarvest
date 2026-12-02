@@ -15,6 +15,7 @@ import {
   portableDownloadRepo,
   searchDownloadHistory,
   searchTweetIdsByHashtags,
+  shareMenuSettingsRepo,
   tweetResponseCache,
   usageStatisticsRepo,
   warningSettingsRepo,
@@ -72,6 +73,7 @@ switch (params.get('tab')) {
             searchDownloadHistory={searchDownloadHistory}
             searchTweetIdsByHashtags={searchTweetIdsByHashtags}
             warningSettingsRepo={warningSettingsRepo}
+            shareMenuSettingsRepo={shareMenuSettingsRepo}
             portableDownloadHistoryRepo={portableDownloadRepo}
             downloadHistoryRepo={downloadHistoryRepo}
             browserDownload={browserDownloadFile}

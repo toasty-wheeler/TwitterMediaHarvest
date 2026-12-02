@@ -65,6 +65,12 @@ const Nav = ({ closeMenu }: NavProps) => {
         testId="nav-item-features"
       />
       <NavItem
+        name={i18n('Share links', 'options:sideMenu')}
+        target={Path.ShareLinks}
+        closeMenu={closeMenu}
+        testId="nav-item-share-links"
+      />
+      <NavItem
         name={i18n('Integrations', 'options:sideMenu')}
         target={Path.Integrations}
         closeMenu={closeMenu}

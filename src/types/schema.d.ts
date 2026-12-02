@@ -80,6 +80,45 @@ type XTransactionIdItem = {
   capturedAt: number
 }
 
+type HealthLogLevel = 'info' | 'warn' | 'error'
+
+type HealthLogEntry = {
+  at: number
+  level: HealthLogLevel
+  message: string
+  tweetId?: string
+}
+
+type RecoveryDownload = {
+  tweetId: string
+  screenName: string
+}
+
+type HarvestHealthRecord = {
+  harvestHealthLog: HealthLogEntry[]
+  /** Downloads that hung and are re-run after the extension restarts itself. */
+  pendingRecoveryDownloads: RecoveryDownload[]
+  lastSelfRestartAt: number
+  /** Set right before `runtime.reload()` so the new worker re-attaches tabs. */
+  selfRestartPending: boolean
+}
+
+type ShareUrlReplacer = {
+  id: string
+  label: string
+  /** Host that replaces x.com, e.g. `fxtwitter.com` or `d.fxtwitter.com`. */
+  domain: string
+  enabled: boolean
+  builtIn: boolean
+}
+
+type ShareMenuSettings = {
+  shareMenuEnabled: boolean
+  shareReplacers: ShareUrlReplacer[]
+  /** Replacer id the native "Copy link" item uses instead of x.com, or '' to leave it alone. */
+  shareCopyLinkOverride: string
+}
+
 type XTransactionIdCollection = {
   xTransactionIdCollection: { [endpoint: string]: XTransactionIdItem[] }
 }

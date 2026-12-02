@@ -4,6 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import { CheckDownloadWasTriggeredBySelf } from '#domain/useCases/checkDownloadWasTriggeredBySelf'
+import { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import AlarmName from '#enums/AlarmName'
 import { getEventPublisher } from '#infra/eventPublisher'
 import { init as initMonitor } from '#monitor'
@@ -14,8 +15,9 @@ import handleNotificationButtonClicked from './handlers/handleNotificationButton
 import handleNotificationClicked from './handlers/handleNotificationClicked'
 import handleNotificationClosed from './handlers/handleNotificationClosed'
 import handleRuntimeInstalled from './handlers/handleRuntimeInstalled'
+import { handleWorkerStart, reattachTabs } from './health'
 import initEventPublisher from './initEventPublisher'
-import { initMessageRouter } from './initMessageRouter'
+import { initMessageRouter, runDownload } from './initMessageRouter'
 import { getMessageRouter } from './messageRouter'
 import Browser, { alarms } from 'webextension-polyfill'
 
@@ -33,6 +35,17 @@ initEventPublisher(eventPublisher)
 
 const messageRouter = getMessageRouter()
 initMessageRouter(messageRouter)
+
+// After a self-restart: re-attach open X tabs and retry downloads that hung.
+handleWorkerStart(download =>
+  runDownload({ tweetInfo: new TweetInfo(download) }).then(r => r.isOk)
+)
+
+// A manual reload or an update orphans the content scripts in open tabs;
+// give those tabs a fresh one so they work without a page refresh.
+Browser.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'update') reattachTabs()
+})
 
 Browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   messageRouter.handle({ message, sender, response: sendResponse })
