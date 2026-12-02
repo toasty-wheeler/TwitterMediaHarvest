@@ -10,6 +10,11 @@
 
 ![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/EltonChou/TwitterMediaHarvest/test.yml?branch=main&style=flat-square)
 
+> **Fork:** this is a fork of [EltonChou/TwitterMediaHarvest](https://github.com/EltonChou/TwitterMediaHarvest)
+> with a download watchdog, extra share-menu links (FxTwitter, vxTwitter, …),
+> a regional age-check bypass and no telemetry. See [FORK.md](FORK.md) and the
+> [releases](../../releases).
+
 # Media Harvest
 
 **Download images and videos from X (Twitter) with one click.**

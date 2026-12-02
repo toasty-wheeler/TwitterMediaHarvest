@@ -1,7 +1,18 @@
 # Fork additions
 
 This fork of [Media Harvest](https://github.com/EltonChou/TwitterMediaHarvest)
-adds a download watchdog and share-menu URL replacers.
+adds a download watchdog, share-menu URL replacers, a regional age-check
+bypass, and removes telemetry.
+
+![Share menu with the added "Copy vxTwitter link" item and the download button](docs/fork/share-menu.png)
+
+## Install
+
+Download `media-harvest-fork-chrome-*.zip` (or the Edge one) from the
+[releases](../../releases), unzip it, open `chrome://extensions` (or
+`edge://extensions`), turn on **Developer mode** and choose **Load unpacked**
+on the unzipped folder. Remove the store version of Media Harvest first so
+the two don't both add buttons.
 
 ## Download watchdog
 
@@ -20,6 +31,7 @@ Recovery:
 
 - A button stuck on "downloading" for more than 20s can be clicked again.
 - Failures show a toast with the diagnosis and **Retry** / **Restart Media Harvest**.
+  Warnings stay until dismissed with × and use your X accent colour.
 - Two hung downloads within 10 minutes make the extension restart itself
   (at most once per 10 minutes); the hung download is retried after the
   restart and open tabs are re-attached.
@@ -32,9 +44,15 @@ Code: `src/libs/watchdog/`, `src/serviceWorker/health/`,
 ## Share-menu URL replacers
 
 Adds "Copy FxTwitter link" / "Copy FixupX link" / … items to the share menu of
-every post. **Options → Share links** turns services on and off, adds custom
-domains, and can make the native "Copy link" item copy a replacer URL instead
-of the x.com one.
+every post. Copying works like X's own "Copy link": the link goes to the
+clipboard and the menu closes. **Options → Share links** can:
+
+- turn services on and off, and add custom domains;
+- make the native "Copy link" item copy a replacer URL instead of the x.com one;
+- hide X's own items (Copy link, Share via…, Bookmark…) so only the service
+  links remain.
+
+![Share links options](docs/fork/share-options.png)
 
 Built-in services: FxTwitter, FixupX, vxTwitter (on by default), FixVX,
 FxTwitter direct-media / gallery / text-only, Twittpr, XCancel, Nitter,
