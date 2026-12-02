@@ -6,6 +6,7 @@ import {
   buildShareItem,
   findCopyLinkItem,
   findStatusRefForTrigger,
+  hideNativeItems,
 } from './shareMenuDom'
 
 const menuHtml = (labels: string[]) => `
@@ -82,5 +83,37 @@ describe('buildShareItem', () => {
     expect(item.hasAttribute('data-testid')).toBe(false)
     expect(item.querySelector('svg')).not.toBeNull()
     expect(template.textContent?.trim()).toBe('Copy link')
+  })
+})
+
+describe('hideNativeItems', () => {
+  const setup = () => {
+    const menu = mount(menuHtml(['Copy link', 'Share via…', 'Bookmark']))
+    const ours = menu.firstElementChild!.cloneNode(true) as HTMLElement
+    ours.setAttribute(SHARE_ITEM_ATTR, 'fxtwitter')
+    menu.append(ours)
+    const items = [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')]
+    return { menu, items, ours }
+  }
+  const visibleLabels = (menu: Element) =>
+    [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')]
+      .filter(item => item.style.display !== 'none')
+      .map(item =>
+        item.hasAttribute(SHARE_ITEM_ATTR) ? 'ours' : item.textContent!.trim()
+      )
+
+  it.each([
+    { name: "all of X's items", keep: undefined, expected: ['ours'] },
+    {
+      name: 'all but the kept item',
+      keep: 0,
+      expected: ['Copy link', 'ours'],
+    },
+  ])('hides $name and leaves ours', ({ keep, expected }) => {
+    const { menu, items } = setup()
+
+    hideNativeItems(menu, keep === undefined ? undefined : items[keep])
+
+    expect(visibleLabels(menu)).toEqual(expected)
   })
 })

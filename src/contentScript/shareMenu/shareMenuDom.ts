@@ -90,3 +90,12 @@ export const buildShareItem = (
 
 export const isNewMenu = (menu: Element) =>
   !menu.querySelector(`[${SHARE_ITEM_ATTR}]`)
+
+/**
+ * Hide X's own items (Copy link, Share via…, Bookmark…), leaving ours and
+ * `keep`. Hidden rather than removed so X's React tree stays intact.
+ */
+export const hideNativeItems = (menu: Element, keep?: Element) => {
+  for (const item of getMenuItems(menu))
+    if (item !== keep) (item as HTMLElement).style.display = 'none'
+}

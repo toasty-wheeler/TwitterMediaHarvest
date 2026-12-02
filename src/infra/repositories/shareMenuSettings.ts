@@ -37,6 +37,7 @@ const defaultSettings: ShareMenuSettings = {
   shareMenuEnabled: true,
   shareReplacers: defaultShareReplacers,
   shareCopyLinkOverride: '',
+  shareHideNative: false,
 }
 
 /**

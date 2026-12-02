@@ -163,6 +163,18 @@ const ShareMenuOptions = ({ shareMenuSettingsRepo }: ShareMenuOptionsProps) => {
         testId="shareMenu-feature-switch"
       />
 
+      <RichFeatureSwitch
+        name={i18n('Hide X share options', 'options:share')}
+        desc={i18n(
+          'Remove X’s own items (Copy link, Share via…, Bookmark…) from the share menu, leaving only the service links. A replaced "Copy link" stays.',
+          'options:share'
+        )}
+        isOn={settings.shareHideNative}
+        isDisable={!settings.shareMenuEnabled}
+        handleClick={() => save({ shareHideNative: !settings.shareHideNative })}
+        testId="share-hide-native-switch"
+      />
+
       <Stack
         p={'1.5rem'}
         spacing={2}

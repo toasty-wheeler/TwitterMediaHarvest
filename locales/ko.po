@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 19:02+0100\n"
+"POT-Creation-Date: 2026-12-02 19:24+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -692,7 +692,7 @@ msgstr ""
 "모든 게시물의 공유 메뉴에 FxTwitter나 vxTwitter 같은 임베드 친화적인 미러를 사용하는 \"… 링크 복사하기\" 항목을 "
 "추가합니다."
 
-#: src/pages/components/ShareMenuOptions.tsx:207
+#: src/pages/components/ShareMenuOptions.tsx:219
 msgctxt "options:share"
 msgid "Each enabled service gets its own item in the share menu."
 msgstr "활성화한 서비스마다 공유 메뉴에 항목이 하나씩 추가됩니다."
@@ -702,17 +702,22 @@ msgctxt "options:share"
 msgid "Enter a domain like fxtwitter.com"
 msgstr "fxtwitter.com 같은 도메인 입력"
 
-#: src/pages/components/ShareMenuOptions.tsx:187
+#: src/pages/components/ShareMenuOptions.tsx:167
+msgctxt "options:share"
+msgid "Hide X share options"
+msgstr "X 공유 옵션 숨기기"
+
+#: src/pages/components/ShareMenuOptions.tsx:199
 msgctxt "options:share"
 msgid "Keep the x.com link"
 msgstr "x.com 링크 유지"
 
-#: src/pages/components/ShareMenuOptions.tsx:204
+#: src/pages/components/ShareMenuOptions.tsx:216
 msgctxt "options:share"
 msgid "Link services"
 msgstr "링크 서비스"
 
-#: src/pages/components/ShareMenuOptions.tsx:175
+#: src/pages/components/ShareMenuOptions.tsx:187
 msgctxt "options:share"
 msgid ""
 "Make the original \"Copy link\" item copy one of these instead of the x.com "
@@ -729,7 +734,16 @@ msgctxt "options:share"
 msgid "Remove"
 msgstr "삭제"
 
-#: src/pages/components/ShareMenuOptions.tsx:172
+#: src/pages/components/ShareMenuOptions.tsx:168
+msgctxt "options:share"
+msgid ""
+"Remove X’s own items (Copy link, Share via…, Bookmark…) from the share "
+"menu, leaving only the service links. A replaced \"Copy link\" stays."
+msgstr ""
+"공유 메뉴에서 X의 기본 항목(링크 복사, 다른 방법으로 공유…, 북마크…)을 없애고 서비스 링크만 남깁니다. 대체한 '링크 복사'는 "
+"남습니다."
+
+#: src/pages/components/ShareMenuOptions.tsx:184
 msgctxt "options:share"
 msgid "Replace \"Copy link\""
 msgstr "\"링크 복사하기\" 바꾸기"

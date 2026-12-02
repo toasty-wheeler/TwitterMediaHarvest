@@ -92,6 +92,8 @@ type ShareMenuSettings = {
   shareReplacers: ShareUrlReplacer[]
   /** Replacer id the native "Copy link" item uses instead of x.com, or '' to leave it alone. */
   shareCopyLinkOverride: string
+  /** Hide X's own share items, leaving only the replacer links. */
+  shareHideNative: boolean
 }
 
 type XTransactionIdCollection = {

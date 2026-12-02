@@ -13,6 +13,7 @@ import {
   findCopyLinkItem,
   findStatusRefForTrigger,
   getMenuItems,
+  hideNativeItems,
   isNewMenu,
 } from './shareMenuDom'
 import { type StatusRef, replaceStatusUrl } from './urlReplacer'
@@ -108,6 +109,7 @@ export const enhanceShareMenu = (
       copyLink.setAttribute(OVERRIDE_ATTR, settings.shareCopyLinkOverride)
 
     let anchor: Element = template
+    let added = 0
     for (const replacer of enabledReplacers(settings)) {
       if (replacer.id === settings.shareCopyLinkOverride && copyLink) continue
       const item = buildShareItem(
@@ -115,10 +117,17 @@ export const enhanceShareMenu = (
         `Copy ${replacer.label} link`,
         replacer.id
       )
-      if (!item) return
+      if (!item) break
       anchor.after(item)
       anchor = item
+      added++
     }
+
+    // An overridden "Copy link" copies a replacer link, so it stays. Never
+    // empty the menu: with nothing of ours in it, X's items stay too.
+    const kept = settings.shareCopyLinkOverride ? copyLink : undefined
+    if (settings.shareHideNative && (added > 0 || kept))
+      hideNativeItems(menu, kept)
   }
 
   const stopWaiting = () => {

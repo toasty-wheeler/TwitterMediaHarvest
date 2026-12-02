@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 19:02+0100\n"
+"POT-Creation-Date: 2026-12-02 19:24+0100\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <noreply@example.com>\n"
 "Language-Team: Italian\n"
@@ -716,7 +716,7 @@ msgstr ""
 "Aggiunge voci «Copia link …» al menu di condivisione di ogni post, usando "
 "mirror adatti all’incorporamento come FxTwitter o vxTwitter."
 
-#: src/pages/components/ShareMenuOptions.tsx:207
+#: src/pages/components/ShareMenuOptions.tsx:219
 msgctxt "options:share"
 msgid "Each enabled service gets its own item in the share menu."
 msgstr "Ogni servizio attivato ha una propria voce nel menu di condivisione."
@@ -726,17 +726,22 @@ msgctxt "options:share"
 msgid "Enter a domain like fxtwitter.com"
 msgstr "Inserisci un dominio, ad es. fxtwitter.com"
 
-#: src/pages/components/ShareMenuOptions.tsx:187
+#: src/pages/components/ShareMenuOptions.tsx:167
+msgctxt "options:share"
+msgid "Hide X share options"
+msgstr "Nascondi le opzioni di condivisione di X"
+
+#: src/pages/components/ShareMenuOptions.tsx:199
 msgctxt "options:share"
 msgid "Keep the x.com link"
 msgstr "Mantieni il link x.com"
 
-#: src/pages/components/ShareMenuOptions.tsx:204
+#: src/pages/components/ShareMenuOptions.tsx:216
 msgctxt "options:share"
 msgid "Link services"
 msgstr "Servizi di link"
 
-#: src/pages/components/ShareMenuOptions.tsx:175
+#: src/pages/components/ShareMenuOptions.tsx:187
 msgctxt "options:share"
 msgid ""
 "Make the original \"Copy link\" item copy one of these instead of the x.com "
@@ -755,7 +760,17 @@ msgctxt "options:share"
 msgid "Remove"
 msgstr "Rimuovi"
 
-#: src/pages/components/ShareMenuOptions.tsx:172
+#: src/pages/components/ShareMenuOptions.tsx:168
+msgctxt "options:share"
+msgid ""
+"Remove X’s own items (Copy link, Share via…, Bookmark…) from the share "
+"menu, leaving only the service links. A replaced \"Copy link\" stays."
+msgstr ""
+"Rimuove le voci di X (Copia link, Condividi tramite…, Segnalibro…) dal menu "
+"di condivisione, lasciando solo i link dei servizi. Un «Copia link» "
+"sostituito resta."
+
+#: src/pages/components/ShareMenuOptions.tsx:184
 msgctxt "options:share"
 msgid "Replace \"Copy link\""
 msgstr "Sostituisci «Copia link»"
