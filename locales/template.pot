@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:17+0100\n"
+"POT-Creation-Date: 2026-12-02 18:51+0100\n"
 
 msgctxt "app"
 msgid "appDesc"
@@ -12,64 +12,64 @@ msgctxt "app"
 msgid "appName"
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:448
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "{{count}} conflicted extension(s) detected."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:475
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:471
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "A conflict was detected, but the extension causing it could not be identified."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:524
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:520
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "All conflicted extensions have been disabled."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:417
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:413
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is aborted."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:366
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:362
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is running..."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:505
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:501
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Disabling conflicted extensions..."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:532
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:528
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to disable conflicted extensions."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:351
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:347
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to list installed extensions."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:384
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:464
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:380
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:460
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "No conflicted extensions found."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:324
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:320
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Requesting management permission..."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:335
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:492
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:331
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:488
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Required permission (management) was not granted."
 msgstr ""
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:316
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:312
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr ""
@@ -184,32 +184,32 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr ""
 
-#: src/pages/components/About.tsx:84
+#: src/pages/components/About.tsx:61
 msgctxt "options:about"
 msgid "Changelog"
 msgstr ""
 
-#: src/pages/components/About.tsx:137
+#: src/pages/components/About.tsx:108
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr ""
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:49
 msgctxt "options:about"
 msgid "Official website"
 msgstr ""
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:53
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr ""
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:57
 msgctxt "options:about"
 msgid "Report issues"
 msgstr ""
 
-#: src/pages/components/About.tsx:42
+#: src/pages/components/About.tsx:19
 msgctxt "options:about"
 msgid "Version"
 msgstr ""
@@ -703,43 +703,43 @@ msgctxt "options:share"
 msgid "That domain is already in the list."
 msgstr ""
 
-#: src/pages/app/Options.tsx:174
+#: src/pages/app/Options.tsx:171
 #: src/pages/components/SideMenu.tsx:92
 msgctxt "options:sideMenu"
 msgid "About"
 msgstr ""
 
-#: src/pages/app/Options.tsx:185
+#: src/pages/app/Options.tsx:179
 #: src/pages/components/SideMenu.tsx:86
 msgctxt "options:sideMenu"
 msgid "Diagnostics"
 msgstr ""
 
-#: src/pages/app/Options.tsx:122
+#: src/pages/app/Options.tsx:119
 #: src/pages/components/SideMenu.tsx:62
 msgctxt "options:sideMenu"
 msgid "Features"
 msgstr ""
 
-#: src/pages/app/Options.tsx:111
+#: src/pages/app/Options.tsx:108
 #: src/pages/components/SideMenu.tsx:56
 msgctxt "options:sideMenu"
 msgid "General"
 msgstr ""
 
-#: src/pages/app/Options.tsx:152
+#: src/pages/app/Options.tsx:149
 #: src/pages/components/SideMenu.tsx:80
 msgctxt "options:sideMenu"
 msgid "History"
 msgstr ""
 
-#: src/pages/app/Options.tsx:140
+#: src/pages/app/Options.tsx:137
 #: src/pages/components/SideMenu.tsx:74
 msgctxt "options:sideMenu"
 msgid "Integrations"
 msgstr ""
 
-#: src/pages/app/Options.tsx:130
+#: src/pages/app/Options.tsx:127
 #: src/pages/components/SideMenu.tsx:68
 msgctxt "options:sideMenu"
 msgid "Share links"

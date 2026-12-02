@@ -9,7 +9,6 @@ import {
   cleanDownloadRecord as cleanDownloadRecordHandler,
   ignoreFilenameOverwritten,
   increaseUsageStatistics,
-  initClient,
   notifyDownloadInterrupted,
   notifyFilenameIsOverwritten,
   notifyTweetApiError,
@@ -18,22 +17,14 @@ import {
   openTweetOfFailedDownloadInNewTab,
   recordDispatchedDownloadConfiguration,
   retryFailedDownload,
-  setMonitorUser,
-  showClientInfoInConsole,
   showUpdateMessageInConsole,
-  syncClient,
   updateSolutionQuota,
   warnInsufficientNativeSolutionQuota,
 } from '#eventHandlers'
-import { countEvent } from '#eventHandlers/countEvent'
-import { hasUsageBackend } from '#helpers/backendConfig'
 import { getNotifier } from '#infra/browserNotifier'
 import { getEventPublisher } from '#infra/eventPublisher'
 import { BrowserDownloadMediaFile } from '#infra/useCases/browserDownloadMediaFile'
-import LockCriteria from '#libs/locks/enums'
-import { acquireWebLock } from '#libs/locks/nativeWebLock'
 import {
-  clientRepo,
   downloadRecordRepo,
   downloadRepo,
   downloadSettingsRepo,
@@ -42,9 +33,6 @@ import {
   usageStatisticsRepo,
   warningSettingsRepo,
 } from '#provider'
-import { getVersion } from '#utils/runtime'
-import { metrics } from '@sentry/browser'
-import { runtime } from 'webextension-polyfill'
 
 const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
   const publisher = eventPublisher ?? getEventPublisher()
@@ -55,44 +43,21 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
     usageStatisticsRepo,
     downloadRepo
   )
-  const syncClientInfoWithLock = syncClient(() =>
-    acquireWebLock(LockCriteria.ClientSync, {
-      ifAvailable: true,
-      mode: 'exclusive',
-    })
-  )(clientRepo)
-  const setUser = setMonitorUser(clientRepo)
-  // Without the usage-statistics backend (any build from sample.env) every
-  // client call fails with "Region is missing"; leave those handlers out.
-  const withBackend = <T>(...handlers: T[]): T[] =>
-    hasUsageBackend ? handlers : []
 
   publisher
-    .register('runtime:status:installed', [
-      ...withBackend(
-        initClient(clientRepo, runtime.setUninstallURL),
-        showClientInfoInConsole(clientRepo),
-        setUser
-      ),
-    ])
     .register('runtime:status:updated', [
       showUpdateMessageInConsole,
-      ...withBackend(showClientInfoInConsole(clientRepo), setUser),
       async () => await nativeFetchTweetSolution.clearCacheStorage(),
       async () =>
         await warningSettingsRepo.save({ ignoreFilenameOverwritten: false }),
     ])
-    .register('download:status:dispatched:aria2', [
-      increaseUsageStats,
-      ...withBackend(syncClientInfoWithLock),
-    ])
+    .register('download:status:dispatched:aria2', [increaseUsageStats])
     .register('download:status:dispatched:browser', [
       recordDispatchedDownloadConfiguration(downloadRecordRepo),
     ])
     .register('download:status:completed', [
       checkCompletedDownload(downloadRepo, downloadRecordRepo),
       increaseUsageStats,
-      ...withBackend(syncClientInfoWithLock),
       cleanDownloadRecord,
     ])
     .register('download:status:interrupted', [
@@ -128,7 +93,6 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
       'notification:tweetFetchError:viewButton:clicked',
       openFailedTweetInNewTab
     )
-    .register('client:synced', setUser)
     .register('download:status:failed:browser', [
       // TODO: Handle brower download failed event
     ])
@@ -147,32 +111,6 @@ const initEventPublisher = (eventPublisher?: DomainEventPublisher) => {
     .register('notification:filenameOverwritten:self:clicked', [
       openDiagnosticsPageInNewTab,
     ])
-
-  if (__METRICS__) {
-    publisher
-      .register('runtime:status:installed', () =>
-        metrics.count('extension.installed', 1, {
-          attributes: { version: getVersion() },
-        })
-      )
-      .register('runtime:status:updated', e =>
-        metrics.count('extension.updated', 1, {
-          attributes: {
-            version: { to: e.currentVersion, from: e.previousVersion },
-          },
-        })
-      )
-      .register('filename:overwritten', countEvent())
-      .register(
-        'notification:filenameOverwritten:diagnoseButton:clicked',
-        countEvent()
-      )
-      .register(
-        'notification:filenameOverwritten:ignoreButton:clicked',
-        countEvent()
-      )
-      .register('notification:filenameOverwritten:self:clicked', countEvent())
-  }
 }
 
 export default initEventPublisher

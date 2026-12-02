@@ -7,8 +7,7 @@ import { CheckDownloadWasTriggeredBySelf } from '#domain/useCases/checkDownloadW
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import AlarmName from '#enums/AlarmName'
 import { getEventPublisher } from '#infra/eventPublisher'
-import { init as initMonitor } from '#monitor'
-import { clientRepo, downloadRepo, tweetResponseCache } from '#provider'
+import { downloadRepo, tweetResponseCache } from '#provider'
 import { getRuntimeId } from '#utils/runtime'
 import handleDownloadChanged from './handlers/handleDownloadChanged'
 import handleNotificationButtonClicked from './handlers/handleNotificationButtonClicked'
@@ -20,15 +19,6 @@ import initEventPublisher from './initEventPublisher'
 import { initMessageRouter, runDownload } from './initMessageRouter'
 import { getMessageRouter } from './messageRouter'
 import Browser, { alarms } from 'webextension-polyfill'
-
-initMonitor({
-  providers: {
-    user: async () => {
-      const { value: client } = await clientRepo.get()
-      if (client) return { clientId: client.id.value }
-    },
-  },
-})
 
 const eventPublisher = getEventPublisher()
 initEventPublisher(eventPublisher)

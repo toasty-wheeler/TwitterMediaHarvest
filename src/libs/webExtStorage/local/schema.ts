@@ -4,11 +4,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 import type {
-  ClientInfo,
   DownloadSettings,
   FeatureSettings,
   HarvestHealthRecord,
-  SentryExceptionRecord,
   ShareMenuSettings,
   SolutionQuotaCollection,
   V4Statistics,
@@ -20,9 +18,7 @@ export interface LocalStorageSchema
   extends
     FeatureSettings,
     DownloadSettings,
-    ClientInfo,
     V4Statistics,
-    SentryExceptionRecord,
     WarningSettings,
     SolutionQuotaCollection,
     XTransactionIdCollection,

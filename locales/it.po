@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:17+0100\n"
+"POT-Creation-Date: 2026-12-02 18:51+0100\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <noreply@example.com>\n"
 "Language-Team: Italian\n"
@@ -19,12 +19,12 @@ msgctxt "app"
 msgid "appName"
 msgstr "Media Harvest: X (Twitter) - Downloader multimediale"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:448
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "{{count}} conflicted extension(s) detected."
 msgstr "Rilevate {{count}} estensioni in conflitto."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:475
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:471
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid ""
 "A conflict was detected, but the extension causing it could not be "
@@ -33,54 +33,54 @@ msgstr ""
 "Rilevato un conflitto, ma non è stato possibile identificare l'estensione "
 "responsabile."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:524
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:520
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "All conflicted extensions have been disabled."
 msgstr "Tutte le estensioni in conflitto sono state disabilitate."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:417
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:413
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is aborted."
 msgstr "Diagnostica interrotta."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:366
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:362
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is running..."
 msgstr "Diagnostica in corso..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:505
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:501
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Disabling conflicted extensions..."
 msgstr "Disabilitazione delle estensioni in conflitto..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:532
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:528
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to disable conflicted extensions."
 msgstr "Impossibile disabilitare le estensioni in conflitto."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:351
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:347
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to list installed extensions."
 msgstr "Impossibile elencare le estensioni installate."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:384
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:464
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:380
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:460
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "No conflicted extensions found."
 msgstr "Nessuna estensione in conflitto trovata."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:324
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:320
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Requesting management permission..."
 msgstr "Richiesta autorizzazione di gestione..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:335
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:492
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:331
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:488
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Required permission (management) was not granted."
 msgstr "L'autorizzazione richiesta (gestione) non è stata concessa."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:316
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:312
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "Scansione completata."
@@ -201,32 +201,32 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "La tua sessione potrebbe essere scaduta; aggiorna la sessione."
 
-#: src/pages/components/About.tsx:84
+#: src/pages/components/About.tsx:61
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "Registro delle modifiche"
 
-#: src/pages/components/About.tsx:137
+#: src/pages/components/About.tsx:108
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "Svuota cache"
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:49
 msgctxt "options:about"
 msgid "Official website"
 msgstr "Sito ufficiale"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:53
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "Informativa sulla privacy"
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:57
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "Segnala problemi"
 
-#: src/pages/components/About.tsx:42
+#: src/pages/components/About.tsx:19
 msgctxt "options:about"
 msgid "Version"
 msgstr "Versione"
@@ -239,12 +239,12 @@ msgstr "Vuoi davvero avviare la diagnostica?"
 #: src/pages/components/DownloadHealth.tsx:97
 msgctxt "options:diagnostics"
 msgid "Checking…"
-msgstr ""
+msgstr "Verifica in corso…"
 
 #: src/pages/components/DownloadHealth.tsx:116
 msgctxt "options:diagnostics"
 msgid "Clear log"
-msgstr ""
+msgstr "Cancella registro"
 
 #: src/pages/components/Diagnostics.tsx:100
 msgctxt "options:diagnostics"
@@ -264,17 +264,17 @@ msgstr "Disabilita"
 #: src/pages/components/DownloadHealth.tsx:86
 msgctxt "options:diagnostics"
 msgid "Download health"
-msgstr ""
+msgstr "Stato dei download"
 
 #: src/pages/components/DownloadHealth.tsx:123
 msgctxt "options:diagnostics"
 msgid "Downloads in progress"
-msgstr ""
+msgstr "Download in corso"
 
 #: src/pages/components/DownloadHealth.tsx:140
 msgctxt "options:diagnostics"
 msgid "Nothing has gone wrong recently."
-msgstr ""
+msgstr "Nessun problema di recente."
 
 #: src/pages/components/Diagnostics.tsx:27
 msgctxt "options:diagnostics"
@@ -288,12 +288,12 @@ msgstr ""
 #: src/pages/components/DownloadHealth.tsx:136
 msgctxt "options:diagnostics"
 msgid "Recent events"
-msgstr ""
+msgstr "Eventi recenti"
 
 #: src/pages/components/DownloadHealth.tsx:113
 msgctxt "options:diagnostics"
 msgid "Restart Media Harvest"
-msgstr ""
+msgstr "Riavvia Media Harvest"
 
 #: src/pages/components/DownloadHealth.tsx:89
 msgctxt "options:diagnostics"
@@ -302,6 +302,10 @@ msgid ""
 "and lets you restart Media Harvest. Open X tabs are re-attached after a "
 "restart, so they keep working without a reload."
 msgstr ""
+"Mostra cosa sta facendo il processo in background, perché i download "
+"recenti si sono bloccati, e consente di riavviare Media Harvest. Le schede "
+"di X aperte vengono ricollegate dopo il riavvio e continuano a funzionare "
+"senza ricaricare."
 
 #: src/pages/components/Diagnostics.tsx:32
 msgctxt "options:diagnostics"
@@ -324,17 +328,17 @@ msgstr ""
 #: src/pages/components/DownloadHealth.tsx:101
 msgctxt "options:diagnostics"
 msgid "up"
-msgstr ""
+msgstr "attivo da"
 
 #: src/pages/components/DownloadHealth.tsx:106
 msgctxt "options:diagnostics"
 msgid "Worker not responding"
-msgstr ""
+msgstr "Il processo non risponde"
 
 #: src/pages/components/DownloadHealth.tsx:100
 msgctxt "options:diagnostics"
 msgid "Worker running"
-msgstr ""
+msgstr "Processo attivo"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
@@ -698,7 +702,7 @@ msgstr "Trasferisci il download ad Aria2 tramite {{aria2-extension}}."
 #: src/pages/components/ShareMenuOptions.tsx:129
 msgctxt "options:share"
 msgid "Add"
-msgstr ""
+msgstr "Aggiungi"
 
 #: src/pages/components/ShareMenuOptions.tsx:155
 msgctxt "options:share"
@@ -706,26 +710,28 @@ msgid ""
 "Add \"Copy … link\" items to the share menu of every post, using "
 "embed-friendly mirrors such as FxTwitter or vxTwitter."
 msgstr ""
+"Aggiunge voci «Copia link …» al menu di condivisione di ogni post, usando "
+"mirror adatti all’incorporamento come FxTwitter o vxTwitter."
 
 #: src/pages/components/ShareMenuOptions.tsx:207
 msgctxt "options:share"
 msgid "Each enabled service gets its own item in the share menu."
-msgstr ""
+msgstr "Ogni servizio attivato ha una propria voce nel menu di condivisione."
 
 #: src/pages/components/ShareMenuOptions.tsx:92
 msgctxt "options:share"
 msgid "Enter a domain like fxtwitter.com"
-msgstr ""
+msgstr "Inserisci un dominio, ad es. fxtwitter.com"
 
 #: src/pages/components/ShareMenuOptions.tsx:187
 msgctxt "options:share"
 msgid "Keep the x.com link"
-msgstr ""
+msgstr "Mantieni il link x.com"
 
 #: src/pages/components/ShareMenuOptions.tsx:204
 msgctxt "options:share"
 msgid "Link services"
-msgstr ""
+msgstr "Servizi di link"
 
 #: src/pages/components/ShareMenuOptions.tsx:175
 msgctxt "options:share"
@@ -733,73 +739,75 @@ msgid ""
 "Make the original \"Copy link\" item copy one of these instead of the x.com "
 "link."
 msgstr ""
+"Fa sì che la voce originale «Copia link» copi uno di questi invece del link "
+"x.com."
 
 #: src/pages/components/ShareMenuOptions.tsx:114
 msgctxt "options:share"
 msgid "Name (optional)"
-msgstr ""
+msgstr "Nome (facoltativo)"
 
 #: src/pages/components/ShareMenuOptions.tsx:67
 msgctxt "options:share"
 msgid "Remove"
-msgstr ""
+msgstr "Rimuovi"
 
 #: src/pages/components/ShareMenuOptions.tsx:172
 msgctxt "options:share"
 msgid "Replace \"Copy link\""
-msgstr ""
+msgstr "Sostituisci «Copia link»"
 
 #: src/pages/components/ShareMenuOptions.tsx:154
 msgctxt "options:share"
 msgid "Share menu links"
-msgstr ""
+msgstr "Link del menu di condivisione"
 
 #: src/pages/components/ShareMenuOptions.tsx:96
 msgctxt "options:share"
 msgid "That domain is already in the list."
-msgstr ""
+msgstr "Questo dominio è già nell’elenco."
 
-#: src/pages/app/Options.tsx:174
+#: src/pages/app/Options.tsx:171
 #: src/pages/components/SideMenu.tsx:92
 msgctxt "options:sideMenu"
 msgid "About"
 msgstr "Informazioni"
 
-#: src/pages/app/Options.tsx:185
+#: src/pages/app/Options.tsx:179
 #: src/pages/components/SideMenu.tsx:86
 msgctxt "options:sideMenu"
 msgid "Diagnostics"
 msgstr "Diagnostica"
 
-#: src/pages/app/Options.tsx:122
+#: src/pages/app/Options.tsx:119
 #: src/pages/components/SideMenu.tsx:62
 msgctxt "options:sideMenu"
 msgid "Features"
 msgstr "Funzionalità"
 
-#: src/pages/app/Options.tsx:111
+#: src/pages/app/Options.tsx:108
 #: src/pages/components/SideMenu.tsx:56
 msgctxt "options:sideMenu"
 msgid "General"
 msgstr "Generale"
 
-#: src/pages/app/Options.tsx:152
+#: src/pages/app/Options.tsx:149
 #: src/pages/components/SideMenu.tsx:80
 msgctxt "options:sideMenu"
 msgid "History"
 msgstr "Cronologia"
 
-#: src/pages/app/Options.tsx:140
+#: src/pages/app/Options.tsx:137
 #: src/pages/components/SideMenu.tsx:74
 msgctxt "options:sideMenu"
 msgid "Integrations"
 msgstr "Integrazioni"
 
-#: src/pages/app/Options.tsx:130
+#: src/pages/app/Options.tsx:127
 #: src/pages/components/SideMenu.tsx:68
 msgctxt "options:sideMenu"
 msgid "Share links"
-msgstr ""
+msgstr "Link di condivisione"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"

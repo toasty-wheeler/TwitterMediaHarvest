@@ -40,7 +40,6 @@ const jestConfig: JestConfigWithTsJest = {
       useESM: true,
       prefix: '<rootDir>/',
     }),
-    '#monitor': '<rootDir>/src/monitors/console.ts',
   },
   coveragePathIgnorePatterns: ['.mock.ts', '.mock.js', 'mocks', 'utils/test/*'],
   coverageReporters: ['clover', 'json', 'lcov', ['text', { skipFull: true }]],

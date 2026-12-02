@@ -23,7 +23,7 @@
     "isolatedModules": true,
     "sourceMap": true,
     "lib": ["DOM", "DOM.Iterable", "ESNext", "WebWorker"],
-    "types": ["@types/wicg-file-system-access", "@types/chrome"],
+    "types": ["@types/wicg-file-system-access", "@types/chrome", "@types/node"],
     "ignoreDeprecations": "6.0",
     "forceConsistentCasingInFileNames": true,
     "paths": {
@@ -40,7 +40,6 @@
       "#pages/*": ["./src/pages/*"],
       "#assets/*": ["./src/assets/*"],
       "#provider": ["./src/provider"],
-      "#monitor": ["./src/monitors/sentry.ts"],
       "#mappers/*": ["./src/mappers/*"]
     }
   }

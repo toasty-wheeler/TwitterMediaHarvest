@@ -1,32 +1,19 @@
 /**
  * @jest-environment jsdom
  */
-import { MockClientRepository } from '#mocks/repositories/client'
-import { toSuccessResult } from '#utils/result'
-import { generateClient } from '#utils/test/client'
 import About from './About'
 import { render, screen, waitFor } from '@testing-library/react'
 import 'core-js/stable/structured-clone'
 import React from 'react'
 
 describe('unit test for About component', () => {
-  const clientRepo = new MockClientRepository()
-
-  beforeAll(() => {
-    jest
-      .spyOn(clientRepo, 'get')
-      .mockResolvedValue(toSuccessResult(generateClient()))
-  })
-
   afterAll(() => {
     jest.restoreAllMocks()
     jest.resetAllMocks()
   })
 
   it('can render properly', async () => {
-    const { container, unmount } = render(
-      <About clientRepo={clientRepo} cleanCache={jest.fn()} />
-    )
+    const { container, unmount } = render(<About cleanCache={jest.fn()} />)
 
     const links = screen.getAllByTestId('information-link')
 
@@ -38,9 +25,7 @@ describe('unit test for About component', () => {
 
   it('action button can clean cache', async () => {
     const mockCleanCache = jest.fn(async () => {})
-    const { container, unmount } = render(
-      <About clientRepo={clientRepo} cleanCache={mockCleanCache} />
-    )
+    const { container, unmount } = render(<About cleanCache={mockCleanCache} />)
 
     const cleanCacheBtn = screen.getByTestId('clean-cache-btn')
 
@@ -53,9 +38,7 @@ describe('unit test for About component', () => {
   })
 
   it('shows the idle icon before any action', () => {
-    const { unmount } = render(
-      <About clientRepo={clientRepo} cleanCache={jest.fn()} />
-    )
+    const { unmount } = render(<About cleanCache={jest.fn()} />)
 
     expect(screen.getByTestId('clean-cache-state-icon')).toHaveAttribute(
       'data-state',
@@ -67,9 +50,7 @@ describe('unit test for About component', () => {
 
   it('shows the success icon after cleaning cache', async () => {
     const mockCleanCache = jest.fn(async () => undefined)
-    const { unmount } = render(
-      <About clientRepo={clientRepo} cleanCache={mockCleanCache} />
-    )
+    const { unmount } = render(<About cleanCache={mockCleanCache} />)
 
     screen.getByTestId('clean-cache-btn').click()
 
@@ -85,9 +66,7 @@ describe('unit test for About component', () => {
 
   it('shows the failed icon when cleaning cache fails', async () => {
     const mockCleanCache = jest.fn(async () => new Error('boom'))
-    const { unmount } = render(
-      <About clientRepo={clientRepo} cleanCache={mockCleanCache} />
-    )
+    const { unmount } = render(<About cleanCache={mockCleanCache} />)
 
     screen.getByTestId('clean-cache-btn').click()
 
@@ -104,9 +83,7 @@ describe('unit test for About component', () => {
   it('shows loading state while cleaning cache', async () => {
     const clean = Promise.withResolvers<UnsafeTask>()
     const mockCleanCache = jest.fn(() => clean.promise)
-    const { unmount } = render(
-      <About clientRepo={clientRepo} cleanCache={mockCleanCache} />
-    )
+    const { unmount } = render(<About cleanCache={mockCleanCache} />)
 
     const cleanCacheBtn = screen.getByTestId('clean-cache-btn')
 

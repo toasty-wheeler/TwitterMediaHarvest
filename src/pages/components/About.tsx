@@ -3,41 +3,18 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import type { IClientRepository } from '#domain/repositories/client'
 import { getText as i18n } from '#libs/i18n'
-import useClient from '#pages/hooks/useClient'
 import ExtLinks from '#pages/links'
 import { getFullVersion, getName } from '#utils/runtime'
-import {
-  Box,
-  Button,
-  HStack,
-  Icon,
-  Link,
-  Skeleton,
-  Stack,
-  Text,
-} from '@chakra-ui/react'
-import { metrics } from '@sentry/browser'
+import { Box, Button, HStack, Icon, Link, Stack, Text } from '@chakra-ui/react'
 import type { JSX } from 'react'
 import React, { memo, useState } from 'react'
 import { FaBroom, FaCheck, FaXmark } from 'react-icons/fa6'
 
-type ExtensionInformationProps = {
-  clientRepo: IClientRepository
-}
-
-const ExtensionInformation = ({ clientRepo }: ExtensionInformationProps) => {
-  const { isLoaded, uuid } = useClient(clientRepo)
-
+const ExtensionInformation = () => {
   return (
     <Stack>
       <Text fontSize={'1.5em'}>{getName()}</Text>
-      <Skeleton isLoaded={isLoaded}>
-        <Text fontSize={'sm'} color={'gray.500'}>
-          {uuid}
-        </Text>
-      </Skeleton>
       <Text color={'gray.400'}>
         {i18n('Version', 'options:about')} {getFullVersion()}
       </Text>
@@ -105,18 +82,12 @@ const CleanCacheButton = ({ cleanCache }: ActionsProps) => {
   const [state, setState] = useState<CleanState>('idle')
 
   const handleClick = async () => {
-    if (__METRICS__) metrics.count('page.action.clean_cache.invoked', 1)
     setState('processing')
     const error = await cleanCache()
     /* eslint-disable no-console */
     if (error) console.error(error)
     else console.info('Clean tweet cache by user.')
     /* eslint-enable no-console */
-    if (__METRICS__)
-      metrics.count(
-        `page.action.clean_cache.${error ? 'failed' : 'success'}`,
-        1
-      )
     setState(error ? 'failed' : 'success')
   }
 
@@ -145,14 +116,12 @@ const Actions = ({ cleanCache }: ActionsProps) => (
   </HStack>
 )
 
-type AboutProps = {
-  clientRepo: IClientRepository
-} & ActionsProps
+type AboutProps = ActionsProps
 
-const About = ({ clientRepo, cleanCache }: AboutProps) => {
+const About = ({ cleanCache }: AboutProps) => {
   return (
     <Stack p={'1.5rem'} spacing={10}>
-      <ExtensionInformation clientRepo={clientRepo} />
+      <ExtensionInformation />
       <Actions cleanCache={cleanCache} />
       <Links />
     </Stack>

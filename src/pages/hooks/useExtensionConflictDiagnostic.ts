@@ -6,7 +6,6 @@ import {
   isDownloadInterrupted,
 } from '#utils/downloadState'
 import useExtPermissions from './useExtPermissions'
-import { metrics } from '@sentry/browser'
 import { useCallback, useReducer, useRef, useState } from 'react'
 import {
   type Downloads,
@@ -296,9 +295,6 @@ export function useExtensionConflictDiagnostic(
   const diagnose = useCallback(
     () =>
       withAsyncStack(async diagnosisStack => {
-        if (__METRICS__)
-          metrics.count('diagnostics.extension_conflict.invoked', 1)
-
         diagnosisStack.defer(() => resetAbort())
 
         // A download that cannot start may be temporary: treat it like an interrupted one and carry on.

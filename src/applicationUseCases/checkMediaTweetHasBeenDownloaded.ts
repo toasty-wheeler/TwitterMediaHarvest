@@ -5,7 +5,6 @@
  */
 import type { IDownloadHistoryRepository } from '#domain/repositories/downloadHistory'
 import type { AsyncUseCase } from '#domain/useCases/base'
-import { metrics } from '@sentry/browser'
 
 type CheckMediaTweetHasBeenDownloadedCommand = {
   tweetId: string
@@ -28,9 +27,6 @@ export class CheckMediaTweetHasBeenDownloaded implements AsyncUseCase<
   async process(
     command: CheckMediaTweetHasBeenDownloadedCommand
   ): Promise<boolean> {
-    if (__METRICS__)
-      metrics.count('useCase.checkMediaTweetHasBeenDownloaded.invoked', 1)
-
     const { value: hasBeenDownloaded, error } =
       await this.infra.downloadHistoryRepo.hasTweetId(command.tweetId)
 

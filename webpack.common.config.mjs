@@ -1,7 +1,5 @@
-import { makeReleaseName } from './utils/make-release-name.mjs'
 import { isProduction as isProductionMode } from './webpack/utils.mjs'
 import { transformer as i18nTransformer } from '@media-harvest/webext-i18n-loader'
-import Dotenv from 'dotenv-webpack'
 import { createRequire } from 'node:module'
 import process from 'node:process'
 import { resolve } from 'path'
@@ -93,7 +91,6 @@ export default (env, argv) => {
       path: OUTPUT_DIR,
     },
     plugins: [
-      new Dotenv({ path: isProduction ? '.env' : 'dev.env' }),
       /**
        * string value should be wrapped by JSON.stringify
        */
@@ -101,20 +98,12 @@ export default (env, argv) => {
         __BROWSER__: JSON.stringify(BROWSER).toLowerCase().trim(),
         __DEV__: argv.mode === 'development',
         __PROD__: argv.mode === 'production',
-        __RELEASE_NAME__: JSON.stringify(makeReleaseName(BROWSER)),
         __CHROME__: BROWSER === 'chrome',
         __FIREFOX__: BROWSER === 'firefox',
         __GECKO__: BROWSER === 'firefox',
         __EDGE__: BROWSER === 'edge',
         __CHROMIUM__: BROWSER === 'chrome' || BROWSER === 'edge',
         __SAFARI__: BROWSER === 'safari',
-        __SENTRY_DEBUG__: argv.mode === 'development',
-        __SENTRY_TRACING__: true,
-        __RRWEB_EXCLUDE_IFRAME__: true,
-        __RRWEB_EXCLUDE_SHADOW_DOM__: true,
-        __SENTRY_EXCLUDE_REPLAY_WORKER__: true,
-        __LOGGING__: argv.mode === 'development',
-        __METRICS__: true,
       }),
     ],
   })

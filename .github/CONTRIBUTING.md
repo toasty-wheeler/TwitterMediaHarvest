@@ -13,12 +13,6 @@ Install dependencies:
 yarn install
 ```
 
-Copy the sample environment file and fill in the required values:
-
-```sh
-cp sample.env .env
-```
-
 ## Building
 
 Build everything (all browsers, production):

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:17+0100\n"
+"POT-Creation-Date: 2026-12-02 18:51+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -19,66 +19,66 @@ msgctxt "app"
 msgid "appName"
 msgstr "Media Harvest : X (트위터) 미디어 다운로더"
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:452
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:448
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "{{count}} conflicted extension(s) detected."
 msgstr "{{count}}개의 충돌하는 확장 프로그램이 감지되었습니다."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:475
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:471
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid ""
 "A conflict was detected, but the extension causing it could not be "
 "identified."
 msgstr "충돌이 감지되었지만 원인이 되는 확장 프로그램을 확인하지 못했습니다."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:524
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:520
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "All conflicted extensions have been disabled."
 msgstr "충돌하는 모든 확장 프로그램이 비활성화되었습니다."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:417
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:413
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is aborted."
 msgstr "진단이 중단되었습니다."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:366
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:362
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Diagnostic is running..."
 msgstr "진단 실행 중..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:505
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:501
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Disabling conflicted extensions..."
 msgstr "충돌하는 확장 프로그램을 비활성화하는 중..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:532
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:528
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to disable conflicted extensions."
 msgstr "충돌하는 확장 프로그램을 비활성화하지 못했습니다."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:351
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:347
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Failed to list installed extensions."
 msgstr "설치된 확장 프로그램 목록을 가져오지 못했습니다."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:384
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:464
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:380
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:460
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "No conflicted extensions found."
 msgstr "충돌하는 확장 프로그램이 없습니다."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:324
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:320
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Requesting management permission..."
 msgstr "관리 권한을 요청하는 중..."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:335
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:492
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:331
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:488
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Required permission (management) was not granted."
 msgstr "필요한 권한(관리)이 부여되지 않았습니다."
 
-#: src/pages/hooks/useExtensionConflictDiagnostic.ts:316
+#: src/pages/hooks/useExtensionConflictDiagnostic.ts:312
 msgctxt "hook:useExtensionConflictDiagnostic"
 msgid "Scan completed."
 msgstr "스캔이 완료되었습니다."
@@ -195,32 +195,32 @@ msgctxt "notification:tweetFetch"
 msgid "Your login session might be expired, please refresh the session."
 msgstr "로그인 세션이 만료되었을 수 있습니다. 페이지를 새로고침해주세요."
 
-#: src/pages/components/About.tsx:84
+#: src/pages/components/About.tsx:61
 msgctxt "options:about"
 msgid "Changelog"
 msgstr "변경 기록"
 
-#: src/pages/components/About.tsx:137
+#: src/pages/components/About.tsx:108
 msgctxt "options:about"
 msgid "Clean Cache"
 msgstr "캐시 삭제"
 
-#: src/pages/components/About.tsx:72
+#: src/pages/components/About.tsx:49
 msgctxt "options:about"
 msgid "Official website"
 msgstr "공식 웹사이트"
 
-#: src/pages/components/About.tsx:76
+#: src/pages/components/About.tsx:53
 msgctxt "options:about"
 msgid "Privacy policy"
 msgstr "개인정보 보호정책"
 
-#: src/pages/components/About.tsx:80
+#: src/pages/components/About.tsx:57
 msgctxt "options:about"
 msgid "Report issues"
 msgstr "문제 보고"
 
-#: src/pages/components/About.tsx:42
+#: src/pages/components/About.tsx:19
 msgctxt "options:about"
 msgid "Version"
 msgstr "버전"
@@ -233,12 +233,12 @@ msgstr "진단을 시작하시겠습니까?"
 #: src/pages/components/DownloadHealth.tsx:97
 msgctxt "options:diagnostics"
 msgid "Checking…"
-msgstr ""
+msgstr "확인 중…"
 
 #: src/pages/components/DownloadHealth.tsx:116
 msgctxt "options:diagnostics"
 msgid "Clear log"
-msgstr ""
+msgstr "로그 지우기"
 
 #: src/pages/components/Diagnostics.tsx:100
 msgctxt "options:diagnostics"
@@ -258,17 +258,17 @@ msgstr "비활성화"
 #: src/pages/components/DownloadHealth.tsx:86
 msgctxt "options:diagnostics"
 msgid "Download health"
-msgstr ""
+msgstr "다운로드 상태"
 
 #: src/pages/components/DownloadHealth.tsx:123
 msgctxt "options:diagnostics"
 msgid "Downloads in progress"
-msgstr ""
+msgstr "진행 중인 다운로드"
 
 #: src/pages/components/DownloadHealth.tsx:140
 msgctxt "options:diagnostics"
 msgid "Nothing has gone wrong recently."
-msgstr ""
+msgstr "최근에 문제가 없었습니다."
 
 #: src/pages/components/Diagnostics.tsx:27
 msgctxt "options:diagnostics"
@@ -280,12 +280,12 @@ msgstr "진단 중에 다른 확장 프로그램이 임시로 비활성화됩니
 #: src/pages/components/DownloadHealth.tsx:136
 msgctxt "options:diagnostics"
 msgid "Recent events"
-msgstr ""
+msgstr "최근 이벤트"
 
 #: src/pages/components/DownloadHealth.tsx:113
 msgctxt "options:diagnostics"
 msgid "Restart Media Harvest"
-msgstr ""
+msgstr "Media Harvest 다시 시작"
 
 #: src/pages/components/DownloadHealth.tsx:89
 msgctxt "options:diagnostics"
@@ -294,6 +294,8 @@ msgid ""
 "and lets you restart Media Harvest. Open X tabs are re-attached after a "
 "restart, so they keep working without a reload."
 msgstr ""
+"백그라운드 워커가 무엇을 하고 있는지, 최근 다운로드가 왜 멈췄는지 보여 주고 Media Harvest를 다시 시작할 수 있습니다. "
+"열려 있는 X 탭은 다시 시작한 뒤 다시 연결되므로 새로 고침 없이 계속 작동합니다."
 
 #: src/pages/components/Diagnostics.tsx:32
 msgctxt "options:diagnostics"
@@ -312,17 +314,17 @@ msgstr "이 진단은 이 확장 프로그램과 충돌할 수 있는 설치된 
 #: src/pages/components/DownloadHealth.tsx:101
 msgctxt "options:diagnostics"
 msgid "up"
-msgstr ""
+msgstr "실행 시간"
 
 #: src/pages/components/DownloadHealth.tsx:106
 msgctxt "options:diagnostics"
 msgid "Worker not responding"
-msgstr ""
+msgstr "워커가 응답하지 않음"
 
 #: src/pages/components/DownloadHealth.tsx:100
 msgctxt "options:diagnostics"
 msgid "Worker running"
-msgstr ""
+msgstr "워커 실행 중"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
@@ -676,7 +678,7 @@ msgstr "{{aria2-extension}}을(를) 통해 다운로드를 Aria2로 전달합니
 #: src/pages/components/ShareMenuOptions.tsx:129
 msgctxt "options:share"
 msgid "Add"
-msgstr ""
+msgstr "추가"
 
 #: src/pages/components/ShareMenuOptions.tsx:155
 msgctxt "options:share"
@@ -684,100 +686,102 @@ msgid ""
 "Add \"Copy … link\" items to the share menu of every post, using "
 "embed-friendly mirrors such as FxTwitter or vxTwitter."
 msgstr ""
+"모든 게시물의 공유 메뉴에 FxTwitter나 vxTwitter 같은 임베드 친화적인 미러를 사용하는 \"… 링크 복사하기\" 항목을 "
+"추가합니다."
 
 #: src/pages/components/ShareMenuOptions.tsx:207
 msgctxt "options:share"
 msgid "Each enabled service gets its own item in the share menu."
-msgstr ""
+msgstr "활성화한 서비스마다 공유 메뉴에 항목이 하나씩 추가됩니다."
 
 #: src/pages/components/ShareMenuOptions.tsx:92
 msgctxt "options:share"
 msgid "Enter a domain like fxtwitter.com"
-msgstr ""
+msgstr "fxtwitter.com 같은 도메인 입력"
 
 #: src/pages/components/ShareMenuOptions.tsx:187
 msgctxt "options:share"
 msgid "Keep the x.com link"
-msgstr ""
+msgstr "x.com 링크 유지"
 
 #: src/pages/components/ShareMenuOptions.tsx:204
 msgctxt "options:share"
 msgid "Link services"
-msgstr ""
+msgstr "링크 서비스"
 
 #: src/pages/components/ShareMenuOptions.tsx:175
 msgctxt "options:share"
 msgid ""
 "Make the original \"Copy link\" item copy one of these instead of the x.com "
 "link."
-msgstr ""
+msgstr "원래의 \"링크 복사하기\" 항목이 x.com 링크 대신 이 중 하나를 복사하도록 합니다."
 
 #: src/pages/components/ShareMenuOptions.tsx:114
 msgctxt "options:share"
 msgid "Name (optional)"
-msgstr ""
+msgstr "이름(선택 사항)"
 
 #: src/pages/components/ShareMenuOptions.tsx:67
 msgctxt "options:share"
 msgid "Remove"
-msgstr ""
+msgstr "삭제"
 
 #: src/pages/components/ShareMenuOptions.tsx:172
 msgctxt "options:share"
 msgid "Replace \"Copy link\""
-msgstr ""
+msgstr "\"링크 복사하기\" 바꾸기"
 
 #: src/pages/components/ShareMenuOptions.tsx:154
 msgctxt "options:share"
 msgid "Share menu links"
-msgstr ""
+msgstr "공유 메뉴 링크"
 
 #: src/pages/components/ShareMenuOptions.tsx:96
 msgctxt "options:share"
 msgid "That domain is already in the list."
-msgstr ""
+msgstr "이미 목록에 있는 도메인입니다."
 
-#: src/pages/app/Options.tsx:174
+#: src/pages/app/Options.tsx:171
 #: src/pages/components/SideMenu.tsx:92
 msgctxt "options:sideMenu"
 msgid "About"
 msgstr "정보"
 
-#: src/pages/app/Options.tsx:185
+#: src/pages/app/Options.tsx:179
 #: src/pages/components/SideMenu.tsx:86
 msgctxt "options:sideMenu"
 msgid "Diagnostics"
 msgstr "진단"
 
-#: src/pages/app/Options.tsx:122
+#: src/pages/app/Options.tsx:119
 #: src/pages/components/SideMenu.tsx:62
 msgctxt "options:sideMenu"
 msgid "Features"
 msgstr "기능"
 
-#: src/pages/app/Options.tsx:111
+#: src/pages/app/Options.tsx:108
 #: src/pages/components/SideMenu.tsx:56
 msgctxt "options:sideMenu"
 msgid "General"
 msgstr "일반"
 
-#: src/pages/app/Options.tsx:152
+#: src/pages/app/Options.tsx:149
 #: src/pages/components/SideMenu.tsx:80
 msgctxt "options:sideMenu"
 msgid "History"
 msgstr "히스토리"
 
-#: src/pages/app/Options.tsx:140
+#: src/pages/app/Options.tsx:137
 #: src/pages/components/SideMenu.tsx:74
 msgctxt "options:sideMenu"
 msgid "Integrations"
 msgstr "통합"
 
-#: src/pages/app/Options.tsx:130
+#: src/pages/app/Options.tsx:127
 #: src/pages/components/SideMenu.tsx:68
 msgctxt "options:sideMenu"
 msgid "Share links"
-msgstr ""
+msgstr "공유 링크"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"

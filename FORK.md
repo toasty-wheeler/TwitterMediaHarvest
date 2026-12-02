@@ -8,13 +8,13 @@ adds a download watchdog and share-menu URL replacers.
 Downloads used to hang with the button spinning forever, and the only fix was
 reloading the X tab. Causes found and handled:
 
-| Cause | Before | Now |
-| --- | --- | --- |
-| Tweet not in the response cache → worker asks the page for an X transaction id, but nothing in the page answers (`injectTxId.ts` is not bundled) | waited forever | page gives up after 3s, worker after 4s; the request goes out without the id |
-| Worker throws while handling a message | no reply, sender waits forever | router always replies with the error |
-| Worker asleep or recycled mid-request (`Receiving end does not exist`, `message port closed`) | unhandled rejection, button stuck | retried twice with back-off |
-| Extension reloaded/updated (`Extension context invalidated`) | orphaned script, dead buttons until page refresh | worker injects a fresh content script into open X tabs; it takes the page over and the orphan steps aside |
-| Anything else that hangs | stuck | 60s task deadline with a diagnosis of the stage it hung in ("Stuck fetching tweet data from X for 60s") |
+| Cause                                                                                                                                            | Before                                           | Now                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Tweet not in the response cache → worker asks the page for an X transaction id, but nothing in the page answers (`injectTxId.ts` is not bundled) | waited forever                                   | page gives up after 3s, worker after 4s; the request goes out without the id                              |
+| Worker throws while handling a message                                                                                                           | no reply, sender waits forever                   | router always replies with the error                                                                      |
+| Worker asleep or recycled mid-request (`Receiving end does not exist`, `message port closed`)                                                    | unhandled rejection, button stuck                | retried twice with back-off                                                                               |
+| Extension reloaded/updated (`Extension context invalidated`)                                                                                     | orphaned script, dead buttons until page refresh | worker injects a fresh content script into open X tabs; it takes the page over and the orphan steps aside |
+| Anything else that hangs                                                                                                                         | stuck                                            | 60s task deadline with a diagnosis of the stage it hung in ("Stuck fetching tweet data from X for 60s")   |
 
 Recovery:
 
@@ -42,11 +42,18 @@ twitter.com.
 
 Code: `src/contentScript/shareMenu/`, `src/pages/components/ShareMenuOptions.tsx`.
 
+## Telemetry removed
+
+The upstream usage-statistics backend (AWS client registration and sync),
+Sentry error reporting and Sentry metrics are cut out, along with their
+dependencies, env file and CSP hosts. The extension makes no network
+requests except to X. Download counts shown in the options are still kept
+locally.
+
 ## Build
 
 ```sh
 corepack yarn install
-cp sample.env .env          # dummy values are fine for a local build
 corepack yarn build:chrome:all:dev   # output: build/chrome (load unpacked)
 ```
 

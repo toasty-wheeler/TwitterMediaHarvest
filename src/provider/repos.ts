@@ -6,7 +6,6 @@
 import { IDBDownloadHistoryRepository } from '#infra/repositories/IDBDownloadHistory'
 import { IDBDownloadRecordRepository } from '#infra/repositories/IDBDownloadRecord'
 import { IDBPortableDownloadHistoryRepository } from '#infra/repositories/IDBPortableDownloadHistory'
-import { AWSClientRepository } from '#infra/repositories/awsClient'
 import { BrowserDownloadRepository } from '#infra/repositories/browserDownload'
 import { DownloadSettingsRepository } from '#infra/repositories/downloadSettings'
 import { FeatureSettingsRepository } from '#infra/repositories/featureSettings'
@@ -17,7 +16,6 @@ import { WebExtUsageStatisticsRepository } from '#infra/repositories/usageStatis
 import { WarningSettingsRepo } from '#infra/repositories/warningSettings'
 import { XTokenRepo } from '#infra/repositories/xToken'
 import { downloadIDB } from '#libs/idb/download/db'
-import { awsClient } from './client'
 import { localWebExtStorage, syncWebExtStorage } from './proxy'
 
 export const downloadRepo = new BrowserDownloadRepository()
@@ -29,7 +27,6 @@ export const filenameSettingsRepo = new V4FilenameSettingsRepository(
 )
 
 // Local
-export const clientRepo = new AWSClientRepository(awsClient, localWebExtStorage)
 export const downloadSettingsRepo = new DownloadSettingsRepository(
   localWebExtStorage
 )

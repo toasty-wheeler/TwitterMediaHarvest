@@ -3,7 +3,6 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import type { AWSCredentialsItem, V4FilenameSettings } from '#schema'
+import type { V4FilenameSettings } from '#schema'
 
-export interface SyncStorageSchema
-  extends AWSCredentialsItem, V4FilenameSettings {}
+export type SyncStorageSchema = V4FilenameSettings

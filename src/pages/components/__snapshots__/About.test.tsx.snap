@@ -11,15 +11,6 @@ exports[`unit test for About component action button can clean cache 1`] = `
       <p
         class="chakra-text css-3fuzg5"
       />
-      <div
-        class="chakra-skeleton css-ahyunb"
-      >
-        <p
-          class="chakra-text css-5ft5pb"
-        >
-          uuid
-        </p>
-      </div>
       <p
         class="chakra-text css-qljqz"
       >
@@ -149,15 +140,6 @@ exports[`unit test for About component can render properly 1`] = `
       <p
         class="chakra-text css-3fuzg5"
       />
-      <div
-        class="chakra-skeleton css-fotqef"
-      >
-        <p
-          class="chakra-text css-5ft5pb"
-        >
-          xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-        </p>
-      </div>
       <p
         class="chakra-text css-qljqz"
       >

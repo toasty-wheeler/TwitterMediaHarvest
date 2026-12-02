@@ -36,7 +36,6 @@ interface DomainEventMap {
   'notification:filenameOverwritten:diagnoseButton:clicked': IDomainEvent
   'api:twitter:failed': TweetApiErrorEvent
   'parse:tweet:failed': TweetInfoEvent
-  'client:synced': IDomainEvent
   'tweetSolution:quota:insufficient': QuotaEvent
   'tweetSolution:quota:changed': QuotaEvent
 }

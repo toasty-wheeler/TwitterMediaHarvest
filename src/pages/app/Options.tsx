@@ -3,7 +3,6 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import type { IClientRepository } from '#domain/repositories/client'
 import type { IDownloadRepository } from '#domain/repositories/download'
 import type { IDownloadHistoryRepository } from '#domain/repositories/downloadHistory'
 import type { IPortableDownloadHistoryRepository } from '#domain/repositories/portableDownloadHistory'
@@ -62,7 +61,6 @@ const Content = (props: ContentProps) => {
 }
 
 type RepoProvider = {
-  clientRepo: IClientRepository
   downloadSettingsRepo: ISettingsRepository<DownloadSettings>
   filenameSettingsRepo: ISettingsRepository<FilenameSetting>
   featureSettingsRepo: ISettingsRepository<FeatureSettings>
@@ -84,7 +82,6 @@ type UseCaseProvider = {
 type InfraProvider = RepoProvider & UseCaseProvider
 
 const App = ({
-  clientRepo,
   downloadSettingsRepo,
   filenameSettingsRepo,
   featureSettingsRepo,
@@ -172,10 +169,7 @@ const App = ({
               path="/about"
               element={
                 <Content title={i18n('About', 'options:sideMenu')}>
-                  <About
-                    clientRepo={clientRepo}
-                    cleanCache={() => tweetResponseCache.clean()}
-                  />
+                  <About cleanCache={() => tweetResponseCache.clean()} />
                 </Content>
               }
             />

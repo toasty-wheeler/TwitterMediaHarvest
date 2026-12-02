@@ -6,7 +6,6 @@
 import {
   browserDownloadFile,
   checkDownloadIsOwnBySelf,
-  clientRepo,
   downloadHistoryRepo,
   downloadRepo,
   downloadSettingsRepo,
@@ -66,7 +65,6 @@ switch (params.get('tab')) {
       <React.StrictMode>
         <ChakraProvider theme={theme}>
           <Options
-            clientRepo={clientRepo}
             downloadSettingsRepo={downloadSettingsRepo}
             featureSettingsRepo={featureSettingsRepo}
             filenameSettingsRepo={filenameSettingsRepo}
