@@ -20,6 +20,11 @@ export const enum MessagingFailure {
 
 const patterns: [RegExp, MessagingFailure][] = [
   [/context invalidated/i, MessagingFailure.ContextInvalidated],
+  // Some orphaned scripts lose the extension API objects outright instead.
+  [
+    /\b(reading|access property) ["']?(sendMessage|onMessage|onChanged|connect|getURL|local|sync)\b/i,
+    MessagingFailure.ContextInvalidated,
+  ],
   [/receiving end does not exist/i, MessagingFailure.NoReceiver],
   [/could not establish connection/i, MessagingFailure.NoReceiver],
   [/message port closed/i, MessagingFailure.PortClosed],

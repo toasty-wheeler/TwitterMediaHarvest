@@ -22,6 +22,7 @@ import {
 } from './KeyboardMonitor'
 import {
   claimPage,
+  guardOrphanedRejections,
   handleOrphaned,
   isActiveInstance,
   isRuntimeAlive,
@@ -58,6 +59,7 @@ export const featureSettingsRepo = new FeatureSettingsRepository(
 const TX_ID_PAGE_TIMEOUT_MS = 3000
 
 // Take the page over from an orphaned copy left by an extension reload.
+guardOrphanedRejections()
 claimPage()
 watchForOrphaning()
 const stopShareMenu = enhanceShareMenu(

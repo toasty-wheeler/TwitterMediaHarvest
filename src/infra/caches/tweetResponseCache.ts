@@ -9,6 +9,7 @@ import type { PropsOf } from '#domain/valueObjects/base'
 import { Tweet } from '#domain/valueObjects/tweet'
 import { TweetMedia } from '#domain/valueObjects/tweetMedia'
 import { TweetUser } from '#domain/valueObjects/tweetUser'
+import { isTimeoutError, withTimeout } from '#libs/watchdog/timeout'
 import { toErrorResult, toSuccessResult } from '#utils/result'
 import Joi from 'joi'
 
@@ -50,6 +51,12 @@ const flattenLegacy = (data: Record<string, unknown>) =>
 
 const CACHE_TIME = 86400 as const // 24 hours
 const CACHE_NAME = 'tweet-response' as const
+/**
+ * The cache only saves an API call, so a lookup that stalls (Chromium's Cache
+ * Storage can hang) must not hold the download up: give up and let the
+ * caller fetch the tweet.
+ */
+const LOOKUP_TIMEOUT_MS = 5000
 
 export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
   private cache?: Cache
@@ -63,6 +70,20 @@ export class TweetResponseCache implements ITweetCache, IExpirableCache<Tweet> {
    * @param cacheId tweet id
    */
   async get(cacheId: string): AsyncResult<Tweet | undefined, Error> {
+    try {
+      return await withTimeout(
+        this.lookup(cacheId),
+        LOOKUP_TIMEOUT_MS,
+        'Tweet cache lookup'
+      )
+    } catch (error) {
+      // Reopen the cache next time in case this handle is the stuck part.
+      if (isTimeoutError(error)) this.cache = undefined
+      return toErrorResult(error as Error)
+    }
+  }
+
+  private async lookup(cacheId: string): AsyncResult<Tweet | undefined, Error> {
     try {
       const cache = await this.getCache()
       const response = await cache.match(makeRequest(cacheId))

@@ -13,6 +13,20 @@ describe('classifyMessagingFailure', () => {
       expected: MessagingFailure.ContextInvalidated,
     },
     {
+      name: 'runtime gone from orphaned script',
+      error: new TypeError(
+        "Cannot read properties of undefined (reading 'sendMessage')"
+      ),
+      expected: MessagingFailure.ContextInvalidated,
+    },
+    {
+      name: 'storage gone from orphaned script',
+      error: new TypeError(
+        "Cannot read properties of undefined (reading 'onChanged')"
+      ),
+      expected: MessagingFailure.ContextInvalidated,
+    },
+    {
       name: 'chrome no listener',
       error: new Error(
         'Could not establish connection. Receiving end does not exist.'

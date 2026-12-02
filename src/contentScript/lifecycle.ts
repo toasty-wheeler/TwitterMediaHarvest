@@ -3,6 +3,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
+import {
+  MessagingFailure,
+  classifyMessagingFailure,
+} from '#libs/watchdog/messagingFailure'
 import { OBSERVE_ID_CRITERIA, setRetiredCheck } from './observers/observer'
 import { showToast } from './ui/toast'
 import { $$ } from 'select-dom'
@@ -111,6 +115,25 @@ export const handleOrphaned = () => {
       timeoutMs: 0,
     })
   }, ORPHAN_GRACE_MS)
+}
+
+/**
+ * Any extension call left without a `.catch` rejects once this script is
+ * orphaned, and the browser lists each one on the extension's error page.
+ * Those are expected after a reload: swallow them and step aside.
+ */
+export const guardOrphanedRejections = () => {
+  const onRejection = (event: PromiseRejectionEvent) => {
+    if (
+      classifyMessagingFailure(event.reason) !==
+      MessagingFailure.ContextInvalidated
+    )
+      return
+    event.preventDefault()
+    handleOrphaned()
+  }
+  window.addEventListener('unhandledrejection', onRejection)
+  return () => window.removeEventListener('unhandledrejection', onRejection)
 }
 
 /** Check after the tab becomes visible again; the extension may be gone. */

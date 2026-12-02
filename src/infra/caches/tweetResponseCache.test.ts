@@ -199,3 +199,30 @@ describe('TweetResponseCache.evictExpired', () => {
     expect(keys).toHaveLength(0)
   })
 })
+
+describe('TweetResponseCache.get when the Cache API stalls', () => {
+  /** Cache Storage that never answers, as seen when Chromium's backend hangs. */
+  class StalledCache extends TweetResponseCache {
+    opens = 0
+    protected async getCache(): Promise<Cache> {
+      this.opens++
+      return {
+        match: () => new Promise<never>(() => {}),
+      } as unknown as Cache
+    }
+  }
+
+  beforeEach(() => jest.useFakeTimers())
+  afterEach(() => jest.useRealTimers())
+
+  it('gives up with an error so the download can fetch the tweet instead', async () => {
+    const cache = new StalledCache()
+
+    const pending = cache.get('1')
+    await jest.advanceTimersByTimeAsync(5000)
+    const result = await pending
+
+    expect(result.value).toBeUndefined()
+    expect(result.error).toBeInstanceOf(Error)
+  })
+})
