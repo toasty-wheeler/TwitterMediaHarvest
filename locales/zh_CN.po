@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -326,8 +326,8 @@ msgstr "后台进程运行中"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
-msgstr "自动显示敏感内容"
+msgid "Auto-reveal sensitive media"
+msgstr "自动显示敏感媒体"
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -344,17 +344,18 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "键盘快捷键"
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+msgstr "不加模糊地显示被标记为敏感的媒体，并解除 X 在某些国家/地区加入的年龄验证（例如你的 VPN 连接到那里时）。更改后请刷新已打开的 X 标签页。"
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "使用键盘快捷键触发下载。"
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
-msgstr "当推文被标记为敏感内容时，自动显示内容。"
 
 #: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
@@ -781,8 +782,8 @@ msgstr "分享链接"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
-msgstr "自动显示敏感内容"
+msgid "Auto-reveal sensitive media"
+msgstr "自动显示敏感媒体"
 
 #: src/pages/app/Popup.tsx:204
 msgctxt "popup"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Turkish\n"
@@ -336,8 +336,8 @@ msgstr "İşlem çalışıyor"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
-msgstr "Hassas içeriği otomatik göster"
+msgid "Auto-reveal sensitive media"
+msgstr "Hassas medyayı otomatik göster"
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -354,19 +354,22 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Klavye kısayolu"
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+msgstr ""
+"Hassas olarak işaretlenen medyayı bulanıklaştırmadan gösterir ve X'in bazı "
+"ülkelerde eklediği yaş doğrulamasını kaldırır (örneğin VPN'iniz oraya "
+"bağlandığında). Bunu değiştirdikten sonra açık X sekmelerini yeniden "
+"yükleyin."
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "İndirmeyi tetiklemek için klavye kısayolunu kullanın."
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
-msgstr ""
-"Tweet hassas içerik olarak işaretlendiğinde, bu özellik bulanık içeriği "
-"otomatik olarak gösterir."
 
 #: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
@@ -805,8 +808,8 @@ msgstr "Paylaşım bağlantıları"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
-msgstr "Oto. hassas göster"
+msgid "Auto-reveal sensitive media"
+msgstr "Hassas medyayı otomatik göster"
 
 #: src/pages/app/Popup.tsx:204
 msgctxt "popup"

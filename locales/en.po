@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Elton Chou <plscd748@gmail.com>\n"
 "Language-Team: \n"
@@ -339,8 +339,8 @@ msgstr "Worker running"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
-msgstr "Auto-reveal sensitive content"
+msgid "Auto-reveal sensitive media"
+msgstr "Auto-reveal sensitive media"
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -357,19 +357,21 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Keyboard shortcut"
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+msgstr ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "Use keyboard shortcut to trigger download."
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
-msgstr ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
 
 #: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
@@ -808,8 +810,8 @@ msgstr "Share links"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
-msgstr "Auto-Reveal NSFW"
+msgid "Auto-reveal sensitive media"
+msgstr "Auto-reveal sensitive media"
 
 #: src/pages/app/Popup.tsx:204
 msgctxt "popup"

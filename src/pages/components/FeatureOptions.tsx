@@ -40,9 +40,9 @@ const FeatureOptions = ({ featureSettingsRepo }: FeatureOptionsProps) => {
   return (
     <VStack>
       <RichFeatureSwitch
-        name={i18n('Auto-reveal sensitive content', 'options:features')}
+        name={i18n('Auto-reveal sensitive media', 'options:features')}
         desc={i18n(
-          'When the tweet was flagged as sensitive content, this feature can show the blurred content automatically.',
+          'Shows media flagged as sensitive without the blur, and lifts the age check X adds in some countries (for example when your VPN connects there). Reload open X tabs after changing this.',
           'options:features'
         )}
         isOn={featureSettings.autoRevealNsfw}

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -346,8 +346,8 @@ msgstr "Worker läuft"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
-msgstr "Sensiblen Inhalt automatisch anzeigen"
+msgid "Auto-reveal sensitive media"
+msgstr "Sensible Medien automatisch anzeigen"
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -364,19 +364,21 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Tastenkürzel"
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+msgstr ""
+"Zeigt als sensibel markierte Medien ohne Unschärfe an und hebt die "
+"Altersprüfung auf, die X in manchen Ländern verlangt (zum Beispiel, wenn "
+"sich dein VPN dort verbindet). Lade offene X-Tabs nach einer Änderung neu."
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "Tastenkürzel zum Auslösen des Downloads verwenden."
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
-msgstr ""
-"Wenn ein Tweet als sensibel markiert ist, kann diese Funktion den "
-"ausgeblendeten Inhalt automatisch anzeigen."
 
 #: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
@@ -819,8 +821,8 @@ msgstr "Teilen-Links"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
-msgstr "NSFW autom. anzeigen"
+msgid "Auto-reveal sensitive media"
+msgstr "Sensible Medien automatisch anzeigen"
 
 #: src/pages/app/Popup.tsx:204
 msgctxt "popup"

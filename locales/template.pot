@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 
 msgctxt "app"
 msgid "appDesc"
@@ -306,7 +306,7 @@ msgstr ""
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
+msgid "Auto-reveal sensitive media"
 msgstr ""
 
 #: src/pages/components/FeatureOptions.tsx:61
@@ -324,14 +324,14 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr ""
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid "Shows media flagged as sensitive without the blur, and lifts the age check X adds in some countries (for example when your VPN connects there). Reload open X tabs after changing this."
+msgstr ""
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
-msgstr ""
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid "When the tweet was flagged as sensitive content, this feature can show the blurred content automatically."
 msgstr ""
 
 #: src/pages/components/FootBar.tsx:58
@@ -747,7 +747,7 @@ msgstr ""
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
+msgid "Auto-reveal sensitive media"
 msgstr ""
 
 #: src/pages/app/Popup.tsx:204

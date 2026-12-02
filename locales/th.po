@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: 2026-03-07 00:00+0000\n"
 "Last-Translator: Media Harvest Translators <>\n"
 "Language-Team: Thai\n"
@@ -332,8 +332,8 @@ msgstr "โปรเซสกำลังทำงาน"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
-msgstr "แสดงเนื้อหาที่ละเอียดอ่อนโดยอัตโนมัติ"
+msgid "Auto-reveal sensitive media"
+msgstr "แสดงสื่อที่ละเอียดอ่อนโดยอัตโนมัติ"
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -350,19 +350,22 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "แป้นพิมพ์ลัด"
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+msgstr ""
+"แสดงสื่อที่ถูกทำเครื่องหมายว่าละเอียดอ่อนโดยไม่เบลอ "
+"และยกเลิกการยืนยันอายุที่ X เพิ่มในบางประเทศ (เช่น เมื่อ VPN "
+"ของคุณเชื่อมต่อไปที่นั่น) โหลดแท็บ X "
+"ที่เปิดอยู่ใหม่หลังจากเปลี่ยนการตั้งค่านี้"
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "ใช้แป้นพิมพ์ลัดเพื่อเริ่มดาวน์โหลด"
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
-msgstr ""
-"เมื่อทวีตถูกตั้งค่าเป็นเนื้อหาละเอียดอ่อน "
-"ฟีเจอร์นี้จะแสดงเนื้อหาที่ซ่อนอยู่โดยอัตโนมัติ"
 
 #: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
@@ -793,8 +796,8 @@ msgstr "ลิงก์สำหรับแชร์"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
-msgstr "แสดง 18+ ออโต้"
+msgid "Auto-reveal sensitive media"
+msgstr "แสดงสื่อที่ละเอียดอ่อนโดยอัตโนมัติ"
 
 #: src/pages/app/Popup.tsx:204
 msgctxt "popup"

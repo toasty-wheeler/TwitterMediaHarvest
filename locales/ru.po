@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -340,8 +340,8 @@ msgstr "Процесс работает"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
-msgstr "Автоматически показывать чувствительный контент"
+msgid "Auto-reveal sensitive media"
+msgstr "Автоматически показывать деликатные медиа"
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -358,19 +358,22 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Горячая клавиша"
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+msgstr ""
+"Показывает без размытия медиафайлы, отмеченные как деликатные, и снимает "
+"проверку возраста, которую X добавляет в некоторых странах (например, когда "
+"ваш VPN подключается к ним). После изменения перезагрузите открытые вкладки "
+"X."
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "Использовать горячую клавишу для запуска загрузки."
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
-msgstr ""
-"Если твит помечен как чувствительный, эта функция может автоматически "
-"показать размытое содержимое."
 
 #: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
@@ -809,8 +812,8 @@ msgstr "Ссылки для отправки"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
-msgstr "Авто-показ 18+"
+msgid "Auto-reveal sensitive media"
+msgstr "Автоматически показывать деликатные медиа"
 
 #: src/pages/app/Popup.tsx:204
 msgctxt "popup"

@@ -15,6 +15,7 @@ export default (env, argv) => {
     entry: {
       main: resolve('./src/contentScript/main.ts'),
       inject: resolve('./src/injections/injectFetch.ts'),
+      ageAssurance: resolve('./src/injections/ageAssurance.ts'),
     },
     plugins: [new MiniCssExtractPlugin()],
     module: {

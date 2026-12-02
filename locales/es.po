@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -342,8 +342,8 @@ msgstr "Proceso en ejecución"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
-msgstr "Mostrar automáticamente contenido sensible"
+msgid "Auto-reveal sensitive media"
+msgstr "Mostrar automáticamente contenido multimedia sensible"
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -360,19 +360,22 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "Atajo de teclado"
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+msgstr ""
+"Muestra sin desenfoque el contenido multimedia marcado como sensible y "
+"elimina la verificación de edad que X añade en algunos países (por ejemplo, "
+"cuando tu VPN se conecta allí). Recarga las pestañas de X abiertas después "
+"de cambiar esto."
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "Usar un atajo de teclado para iniciar la descarga."
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
-msgstr ""
-"Si el tweet está marcado como contenido sensible, esta función puede "
-"mostrar el contenido desenfocado automáticamente."
 
 #: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
@@ -811,8 +814,8 @@ msgstr "Enlaces para compartir"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
-msgstr "Mostrar NSFW automáticamente"
+msgid "Auto-reveal sensitive media"
+msgstr "Mostrar automáticamente multimedia sensible"
 
 #: src/pages/app/Popup.tsx:204
 msgctxt "popup"

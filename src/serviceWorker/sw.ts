@@ -7,14 +7,19 @@ import { CheckDownloadWasTriggeredBySelf } from '#domain/useCases/checkDownloadW
 import { TweetInfo } from '#domain/valueObjects/tweetInfo'
 import AlarmName from '#enums/AlarmName'
 import { getEventPublisher } from '#infra/eventPublisher'
-import { downloadRepo, tweetResponseCache } from '#provider'
+import {
+  downloadRepo,
+  featureSettingsRepo,
+  tweetResponseCache,
+} from '#provider'
 import { getRuntimeId } from '#utils/runtime'
+import { syncAgeAssuranceScript } from './ageAssurance'
 import handleDownloadChanged from './handlers/handleDownloadChanged'
 import handleNotificationButtonClicked from './handlers/handleNotificationButtonClicked'
 import handleNotificationClicked from './handlers/handleNotificationClicked'
 import handleNotificationClosed from './handlers/handleNotificationClosed'
 import handleRuntimeInstalled from './handlers/handleRuntimeInstalled'
-import { handleWorkerStart, reattachTabs } from './health'
+import { handleWorkerStart, logHealth, reattachTabs } from './health'
 import initEventPublisher from './initEventPublisher'
 import { initMessageRouter, runDownload } from './initMessageRouter'
 import { getMessageRouter } from './messageRouter'
@@ -30,6 +35,23 @@ initMessageRouter(messageRouter)
 handleWorkerStart(download =>
   runDownload({ tweetInfo: new TweetInfo(download) }).then(r => r.isOk)
 )
+
+// "Auto-reveal sensitive media" also lifts X's age check, which needs a
+// script registered before the page loads; keep it in step with the setting.
+const applyAgeAssuranceBypass = (enabled: boolean) =>
+  syncAgeAssuranceScript(Browser.scripting, enabled).catch(error =>
+    logHealth(
+      'warn',
+      `Could not update the age-check bypass: ${(error as Error)?.message}`
+    )
+  )
+featureSettingsRepo
+  .get()
+  .then(({ autoRevealNsfw }) => applyAgeAssuranceBypass(autoRevealNsfw))
+Browser.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && 'autoRevealNsfw' in changes)
+    applyAgeAssuranceBypass(Boolean(changes.autoRevealNsfw.newValue))
+})
 
 // A manual reload or an update orphans the content scripts in open tabs;
 // give those tabs a fresh one so they work without a page refresh.

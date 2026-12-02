@@ -42,6 +42,18 @@ twitter.com.
 
 Code: `src/contentScript/shareMenu/`, `src/pages/components/ShareMenuOptions.tsx`.
 
+## Auto-reveal sensitive media
+
+The "Auto-Reveal NSFW" toggle is renamed **Auto-reveal sensitive media** and
+now also lifts the age check X shows in countries that require age
+verification (for example when a VPN connects there). While it is on, the
+service worker registers a page-world script that turns off X's
+`rweb_age_assurance_flow_enabled` feature switch before X reads it — the same
+approach as [InsensitiveX](https://addons.mozilla.org/firefox/addon/insensitivex/)
+(The Unlicense). Open X tabs need a reload after toggling.
+
+Code: `src/injections/ageAssurance*.ts`, `src/serviceWorker/ageAssurance.ts`.
+
 ## Telemetry removed
 
 The upstream usage-statistics backend (AWS client registration and sync),

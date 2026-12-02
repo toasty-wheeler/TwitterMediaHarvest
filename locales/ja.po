@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: twitter-media-harvest (4.5.12)\n"
-"POT-Creation-Date: 2026-12-02 18:51+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Elton Chou <plscd748@gmail.com>\n"
 "Language-Team: \n"
@@ -328,8 +328,8 @@ msgstr "ワーカー稼働中"
 
 #: src/pages/components/FeatureOptions.tsx:43
 msgctxt "options:features"
-msgid "Auto-reveal sensitive content"
-msgstr "センシティブ内容の自動表示"
+msgid "Auto-reveal sensitive media"
+msgstr "センシティブなメディアを自動表示"
 
 #: src/pages/components/FeatureOptions.tsx:61
 msgctxt "options:features"
@@ -346,17 +346,20 @@ msgctxt "options:features"
 msgid "Keyboard shortcut"
 msgstr "キーボードショートカット"
 
+#: src/pages/components/FeatureOptions.tsx:44
+msgctxt "options:features"
+msgid ""
+"Shows media flagged as sensitive without the blur, and lifts the age check "
+"X adds in some countries (for example when your VPN connects there). Reload "
+"open X tabs after changing this."
+msgstr ""
+"センシティブとしてマークされたメディアをぼかしなしで表示し、一部の国で X が追加する年齢確認を解除します（VPN "
+"でその国に接続した場合など）。変更後は開いている X のタブを再読み込みしてください。"
+
 #: src/pages/components/FeatureOptions.tsx:20
 msgctxt "options:features"
 msgid "Use keyboard shortcut to trigger download."
 msgstr "キーボードショートカットキーを利用してメディアをダウンロードします。"
-
-#: src/pages/components/FeatureOptions.tsx:44
-msgctxt "options:features"
-msgid ""
-"When the tweet was flagged as sensitive content, this feature can show the "
-"blurred content automatically."
-msgstr "ツイートをセンシティブな内容として設定されている際、センシティブ内容を自動的に表示します。"
 
 #: src/pages/components/FootBar.tsx:58
 msgctxt "options:footBar:button"
@@ -787,8 +790,8 @@ msgstr "共有リンク"
 
 #: src/pages/components/PopupFeatureBlock.tsx:40
 msgctxt "popup"
-msgid "Auto-Reveal NSFW"
-msgstr "NSFW 自動表示"
+msgid "Auto-reveal sensitive media"
+msgstr "センシティブなメディアを自動表示"
 
 #: src/pages/app/Popup.tsx:204
 msgctxt "popup"

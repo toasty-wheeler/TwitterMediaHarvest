@@ -8,7 +8,7 @@ exports[`unit test for FeatureOptions component can render properly 1`] = `
     <div
       class="chakra-form-control css-0"
       data-testid="revealNsfw-feature-switch"
-      label="Translated<options:features_Auto-reveal sensitive content>"
+      label="Translated<options:features_Auto-reveal sensitive media>"
       role="group"
     >
       <label
@@ -27,12 +27,12 @@ exports[`unit test for FeatureOptions component can render properly 1`] = `
             <p
               class="chakra-text css-1tbqbam"
             >
-              Translated&lt;options:features_Auto-reveal sensitive content&gt;
+              Translated&lt;options:features_Auto-reveal sensitive media&gt;
             </p>
             <p
               class="chakra-text css-qljqz"
             >
-              Translated&lt;options:features_When the tweet was flagged as sensitive content, this feature can show the blurred content automatically.&gt;
+              Translated&lt;options:features_Shows media flagged as sensitive without the blur, and lifts the age check X adds in some countries (for example when your VPN connects there). Reload open X tabs after changing this.&gt;
             </p>
              
           </div>
