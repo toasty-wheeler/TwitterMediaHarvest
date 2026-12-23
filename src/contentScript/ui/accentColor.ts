@@ -8,7 +8,7 @@ import { $ } from 'select-dom'
 /** X's default accent (blue). */
 export const DEFAULT_ACCENT = 'rgb(29, 155, 240)'
 
-const parseRgb = (color: string) => {
+export const parseRgb = (color: string) => {
   const match = /^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/.exec(
     color.trim()
   )

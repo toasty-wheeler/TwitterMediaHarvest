@@ -2,11 +2,17 @@
  * @jest-environment jsdom
  */
 import {
+  HIDE_NATIVE_ATTR,
+  KEEP_ATTR,
+  MenuHover,
   SHARE_ITEM_ATTR,
   buildShareItem,
   findCopyLinkItem,
+  findMenuBackdrop,
   findStatusRefForTrigger,
   hideNativeItems,
+  isPaintedColor,
+  menuHoverFor,
 } from './shareMenuDom'
 
 const menuHtml = (labels: string[]) => `
@@ -97,7 +103,7 @@ describe('hideNativeItems', () => {
   }
   const visibleLabels = (menu: Element) =>
     [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')]
-      .filter(item => item.style.display !== 'none')
+      .filter(item => item.style.getPropertyValue('display') !== 'none')
       .map(item =>
         item.hasAttribute(SHARE_ITEM_ATTR) ? 'ours' : item.textContent!.trim()
       )
@@ -115,5 +121,67 @@ describe('hideNativeItems', () => {
     hideNativeItems(menu, keep === undefined ? undefined : items[keep])
 
     expect(visibleLabels(menu)).toEqual(expected)
+  })
+})
+
+describe('hideNativeItems marks', () => {
+  it('the menu, so items X adds later are hidden too', () => {
+    const menu = mount(menuHtml(['Copy link', 'Share via…']))
+    const keep = menu.querySelector('[role="menuitem"]')!
+
+    hideNativeItems(menu, keep)
+
+    expect(menu.hasAttribute(HIDE_NATIVE_ATTR)).toBeTrue()
+    expect(keep.hasAttribute(KEEP_ATTR)).toBeTrue()
+  })
+})
+
+describe('findMenuBackdrop', () => {
+  it.each([
+    {
+      name: "X's backdrop beside the menu",
+      html: `<div id="layers"><div class="layer">
+          <div class="backdrop"></div>
+          <div class="pos"><div role="menu"></div></div>
+        </div></div>`,
+      expected: 'backdrop',
+    },
+    {
+      name: 'nothing when the menu is alone in its layer',
+      html: `<div id="layers"><div class="other"></div><div role="menu"></div></div>`,
+      expected: undefined,
+    },
+    {
+      name: 'nothing outside #layers',
+      html: `<div><div class="x"></div><div role="menu"></div></div>`,
+      expected: undefined,
+    },
+  ])('finds $name', ({ html, expected }) => {
+    mount(html)
+    const menu = document.querySelector('[role="menu"]')!
+
+    expect(findMenuBackdrop(menu)?.className).toBe(expected)
+  })
+})
+
+describe('menuHoverFor', () => {
+  it.each([
+    { theme: 'Light', bg: 'rgb(255, 255, 255)', expected: MenuHover.Light },
+    { theme: 'Dim', bg: 'rgb(21, 32, 43)', expected: MenuHover.Dim },
+    { theme: 'Lights out', bg: 'rgb(0, 0, 0)', expected: MenuHover.LightsOut },
+    { theme: 'unknown', bg: 'rgba(0, 0, 0, 0)', expected: MenuHover.Light },
+  ])("uses X's $theme hover colour", ({ bg, expected }) => {
+    expect(menuHoverFor(bg)).toBe(expected)
+  })
+})
+
+describe('isPaintedColor', () => {
+  it.each([
+    { color: 'rgba(0, 0, 0, 0)', expected: false },
+    { color: '', expected: false },
+    { color: 'rgb(22, 24, 28)', expected: true },
+    { color: 'rgba(15, 20, 25, 0.1)', expected: true },
+  ])('$color paints: $expected', ({ color, expected }) => {
+    expect(isPaintedColor(color)).toBe(expected)
   })
 })

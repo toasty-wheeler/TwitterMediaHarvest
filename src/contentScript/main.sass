@@ -240,3 +240,14 @@ article
   to
     opacity: 1
     transform: translateY(0)
+
+// Share menu: our items get the highlight X gives its own (X sets that from
+// script, which cloned items don't have).
+[data-mh-share-item]
+  transition: background-color 0.2s
+  &:hover, &:focus-visible
+    background-color: var(--mh-menu-hover, rgb(247, 249, 249)) !important
+
+// "Hide X share options": also covers items X re-renders or adds later.
+[data-mh-hide-native] [role="menuitem"]:not([data-mh-share-item]):not([data-mh-keep])
+  display: none !important

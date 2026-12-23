@@ -6,15 +6,19 @@
 import type { ISettingsRepository } from '#domain/repositories/settings'
 import type { ShareMenuSettings, ShareUrlReplacer } from '#schema'
 import { showToast } from '../ui/toast'
+import { copyText } from '../utils/clipboard'
 import {
   SHARE_ITEM_ATTR,
   SHARE_TRIGGER_SELECTOR,
   buildShareItem,
   findCopyLinkItem,
+  findMenuBackdrop,
   findStatusRefForTrigger,
   getMenuItems,
   hideNativeItems,
   isNewMenu,
+  isPaintedColor,
+  menuHoverFor,
 } from './shareMenuDom'
 import { type StatusRef, replaceStatusUrl } from './urlReplacer'
 import { $$ } from 'select-dom'
@@ -24,34 +28,71 @@ import { storage } from 'webextension-polyfill'
 const MENU_WAIT_MS = 2500
 const OVERRIDE_ATTR = 'data-mh-copy-override'
 
-const copyText = async (text: string) => {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    // Clipboard API refused (focus, permissions); use the legacy path.
-    const area = document.createElement('textarea')
-    area.value = text
-    area.style.cssText = 'position:fixed;opacity:0;pointer-events:none'
-    document.body.appendChild(area)
-    area.select()
-    const ok = document.execCommand('copy')
-    area.remove()
-    return ok
-  }
+const clickLikeUser = (target: Element) => {
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup'])
+    target.dispatchEvent(
+      new (type.startsWith('pointer') && 'PointerEvent' in window
+        ? PointerEvent
+        : MouseEvent)(type, { bubbles: true, cancelable: true, button: 0 })
+    )
+  target.dispatchEvent(
+    new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 })
+  )
 }
 
+/**
+ * Close X's menu the way a mouse user would: a click outside it. Escape is
+ * only the fallback, because X treats any key press as keyboard use and then
+ * draws a keyboard focus ring on the share button the menu returns focus to.
+ */
 const closeMenu = (menu: Element) => {
-  const escape = () =>
-    new KeyboardEvent('keydown', {
-      key: 'Escape',
-      code: 'Escape',
-      keyCode: 27,
-      bubbles: true,
-      cancelable: true,
-    })
-  menu.dispatchEvent(escape())
-  if (menu.isConnected) document.dispatchEvent(escape())
+  const backdrop = findMenuBackdrop(menu)
+  if (backdrop) clickLikeUser(backdrop)
+  setTimeout(() => {
+    if (!menu.isConnected) return
+    const escape = () =>
+      new KeyboardEvent('keydown', {
+        key: 'Escape',
+        code: 'Escape',
+        keyCode: 27,
+        bubbles: true,
+        cancelable: true,
+      })
+    menu.dispatchEvent(escape())
+    if (menu.isConnected) document.dispatchEvent(escape())
+  }, 50)
+}
+
+/** X's exact hover colour, learnt when a native item is hovered. */
+let learnedHover: string | undefined
+const HOVER_VAR = '--mh-menu-hover'
+
+const paintedBackground = (from: Element) => {
+  for (let ele: Element | null = from; ele; ele = ele.parentElement) {
+    const color = getComputedStyle(ele).backgroundColor
+    if (isPaintedColor(color)) return color
+  }
+  return ''
+}
+
+/** Give our items the highlight X gives its own on hover. */
+const matchNativeHover = (menu: HTMLElement) => {
+  const menuBackground = paintedBackground(menu)
+  menu.style.setProperty(
+    HOVER_VAR,
+    learnedHover ?? menuHoverFor(menuBackground)
+  )
+  menu.addEventListener('mouseover', event => {
+    const item = (event.target as Element).closest('[role="menuitem"]')
+    if (!item || item.hasAttribute(SHARE_ITEM_ATTR)) return
+    // X sets the highlight from script after the pointer enters.
+    setTimeout(() => {
+      const color = getComputedStyle(item).backgroundColor
+      if (!isPaintedColor(color) || color === menuBackground) return
+      learnedHover = color
+      menu.style.setProperty(HOVER_VAR, color)
+    }, 60)
+  })
 }
 
 const enabledReplacers = (settings: ShareMenuSettings) =>
@@ -86,10 +127,11 @@ export const enhanceShareMenu = (
     replacer: ShareUrlReplacer
   ) => {
     const url = replaceStatusUrl(ref, replacer.domain)
-    const ok = await copyText(url)
-    // Like X's own "Copy link": the menu just closes.
+    // The copy is done within this call, while the click still counts.
+    const copied = copyText(url)
+    // Like X's own "Copy link": the menu just closes, whatever the copy does.
     closeMenu(menu)
-    if (!ok)
+    if (!(await copied))
       showToast({
         key: 'share-copy',
         level: 'error',
@@ -129,6 +171,7 @@ export const enhanceShareMenu = (
     const kept = settings.shareCopyLinkOverride ? copyLink : undefined
     if (settings.shareHideNative && (added > 0 || kept))
       hideNativeItems(menu, kept)
+    if (added > 0) matchNativeHover(menu as HTMLElement)
   }
 
   const stopWaiting = () => {
